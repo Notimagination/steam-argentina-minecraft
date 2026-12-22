@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Argentina — Cómo entrar a Cobbleverse</title>
+  <link rel="icon" href="assets/STEAM.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* colores. si algo queda muy fuerte se baja aca */
+    :root {
+      --bg: #0e1620;
+      --card: #16212e;
+      --borde: #263648;
+      --texto: #eef3f8;
+      --gris: #8fa1b5;
+      --celeste: #74acdf;
+      --verde: #6ee0a8;
+      --sol: #f6b40e; /* el amarillo del sol de la bandera */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--texto);
+      font-family: "Rubik", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+      overflow-x: clip; /* los carteles ocultos se asomaban por el costado en el celu */
+    }
+
+    /* header */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; }
+    .logo img { width: 34px; height: 34px; border-radius: 6px; }
+    .guia { color: var(--gris); font-size: 14px; }
+    .guia:hover { color: var(--texto); text-decoration: underline; }
+
+    /* el banner va de fondo, con la capa oscura xq sino no se leia el texot */
+    .hero {
+      margin-top: 30px;
+      padding: 80px 44px;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      background:
+        linear-gradient(90deg, rgba(14, 22, 32, .92) 25%, rgba(14, 22, 32, .45)),
+        url("assets/BANNER_STEAM_ARGENTINA.webp") center / cover;
+    }
+    h1 {
+      font-size: 52px;
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+    /* h1 span { color: #8ec0ee; }   <- el color viejo, x si lo quiero volver a poner */
+    h1 span { color: var(--celeste); }
+    .hero p { max-width: 500px; margin: 0; color: #b5c4d4; font-size: 16px; }
+    .datos { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 26px; font-size: 14px; color: var(--gris); }
+    .datos b { color: var(--texto); font-weight: 500; }
+
+    section { margin-top: 60px; }
+    h2 { font-size: 26px; margin: 0 0 6px; }
+    .sub { color: var(--gris); margin: 0 0 22px; font-size: 15px; }
+
+    /* 4 launchers en fila, en el celu pasan a 2 */
+    .launchers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .launcher {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 30px 10px 20px;
+      text-align: center;
+      transition: border-color .15s;
+    }
+    .launcher:hover { border-color: var(--celeste); }
+    .launcher img { display: block; width: 72px; height: 72px; object-fit: contain; margin: 0 auto 14px; }
+    .launcher b { display: block; font-size: 16px; font-weight: 600; }
+    .launcher small { color: var(--gris); font-size: 13px; }
+    .fav {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--sol);
+      color: #3a2800;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* pasos */
+    .pasos { display: flex; flex-direction: column; gap: 12px; }
+    .paso {
+      display: grid;
+      grid-template-columns: 50px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 20px 22px;
+    }
+    .num { font-size: 28px; font-weight: 700; color: var(--celeste); }
+    .paso h3 { font-size: 17px; font-weight: 500; margin: 0 0 4px; }
+    .paso p { margin: 0; color: var(--gris); font-size: 14px; }
+    .paso p b { color: var(--texto); font-weight: 500; }
+
+    .btn {
+      display: inline-block;
+      background: var(--celeste);
+      color: #0b1c2e;
+      font: 500 14px "Rubik", Arial, sans-serif;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .btn.sec { background: none; color: var(--texto); border: 1px solid #3f5169; }
+    .btn.sec:hover { filter: none; border-color: var(--celeste); }
+    .acciones { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+
+    /* comprobador de mods (la ventanita) */
+    dialog {
+      width: min(520px, calc(100% - 32px));
+      padding: 0;
+      background: var(--card);
+      color: var(--texto);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, .65); }
+    .dlg-in { position: relative; padding: 26px 24px 24px; }
+    .dlg-in h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+    .dlg-txt { margin: 0 0 18px; color: var(--gris); font-size: 14px; }
+    .dlg-txt b { color: var(--texto); font-weight: 500; }
+    .dlg-cerrar { position: absolute; top: 14px; right: 14px; padding: 4px; background: none; border: 0; color: var(--gris); cursor: pointer; }
+    .dlg-cerrar:hover { color: var(--texto); }
+    .dlg-cerrar svg { display: block; width: 20px; height: 20px; }
+    #resultado { margin-top: 22px; }
+    .resumen { margin: 0 0 12px; font-weight: 500; }
+    .resumen.todo-ok { color: var(--verde); }
+    .resumen.faltan { color: #ff8080; }
+    .lista-mods { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--borde); border-radius: 8px; }
+    .lista-mods li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--borde); font-size: 13px; }
+    .lista-mods li:last-child { border-bottom: 0; }
+    .lista-mods svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 1px; }
+    .lista-mods .si svg { color: var(--verde); }
+    .lista-mods .no svg { color: #ff8080; }
+    .lista-mods .nombre { font-family: Consolas, "Courier New", monospace; word-break: break-all; }
+    .lista-mods .otra { display: block; color: var(--gris); font-family: "Rubik", Arial, sans-serif; margin-top: 2px; }
+    .nota-chica { margin: 12px 0 0; color: var(--gris); font-size: 12px; }
+
+    /* el "!" con el cartelito. el --shift lo cambia el js pa q no se salga de la pantalla en el celu */
+    .junto { white-space: nowrap; }  /* pa q el icono no se baje solo a otra linea */
+    .info { position: relative; display: inline-block; vertical-align: middle; margin-left: 4px; }
+    .info-btn { display: block; padding: 0; background: none; border: 0; color: var(--gris); cursor: pointer; }
+    .info-btn:hover, .info-btn:focus-visible { color: var(--celeste); outline: none; }
+    .info-btn svg { display: block; width: 18px; height: 18px; }
+    .tip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      width: 280px;
+      transform: translateX(calc(-50% + var(--shift, 0px)));
+      background: #1e2b3b;
+      border: 1px solid #35475c;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font: 400 13px/1.45 "Rubik", Arial, sans-serif;
+      color: var(--texto);
+      text-align: left;
+      white-space: normal;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .15s;
+      z-index: 10;
+    }
+    /* la flechita de abajo */
+    .tip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: calc(50% - var(--shift, 0px));
+      width: 10px;
+      height: 10px;
+      background: #1e2b3b;
+      border-right: 1px solid #35475c;
+      border-bottom: 1px solid #35475c;
+      transform: translate(-50%, -5px) rotate(45deg);
+    }
+    .info-btn:focus-visible + .tip, .info.open .tip { opacity: 1; visibility: visible; }
+    /* hover solo en compu, en el celu se abre tocando */
+    @media (hover: hover) {
+      .info:hover .tip { opacity: 1; visibility: visible; }
+    }
+
+    /* lineas chicas debajo de los textos de los pasos (fecha del zip y estado del server) */
+    .paso p.chico { margin-top: 6px; font-size: 12px; }
+    .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #66788d; margin-right: 7px; }
+    .punto.on { background: var(--verde); }
+    .punto.off { background: #ff8080; }
+
+    .tag { border: 1px solid var(--borde); border-radius: 6px; padding: 6px 12px; font-size: 13px; color: var(--gris); }
+
+    .ip {
+      font: 14px Consolas, "Courier New", monospace;
+      color: var(--verde);
+      background: #0f1c1a;
+      border: 1px solid #214a38;
+      border-radius: 6px;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .ip:hover { border-color: var(--verde); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e2b3b;
+      border: 1px solid #35475c;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s;
+    }
+    .toast.show { opacity: 1; }
+
+    /* celu. TODO: probar en uno de verdad, solo lo vi con el f12 */
+    @media (max-width: 700px) {
+      h1 { font-size: 36px; }
+      .hero {
+        padding: 48px 22px;
+        background:
+          linear-gradient(rgba(14, 22, 32, .8), rgba(14, 22, 32, .8)),
+          url("assets/BANNER_STEAM_ARGENTINA.webp") center / cover;
+      }
+      .launchers { grid-template-columns: repeat(2, 1fr); }
+      .paso { grid-template-columns: 36px 1fr; gap: 12px; padding: 16px; }
+      .paso .btn, .paso .ip, .paso .tag, .paso .acciones { grid-column: 2; justify-self: start; }
+      .acciones { justify-content: flex-start; }
+      .dlg-in { padding: 24px 18px 20px; }
+      .num { font-size: 22px; }
+      .guia { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- arriba, logo y link a la guia -->
+    <header class="top">
+      <a class="logo" href="#">
+        <img src="assets/STEAM.webp" alt="Steam">
+        Steam Argentina
+      </a>
+      <a class="guia" href="#instalacion">Guía de instalación ↓</a>
+    </header>
+
+    <main>
+      <!-- portada. el banner esta en el css -->
+      <div class="hero">
+        <h1>Server de Minecraft<br><span>para los gordos</span></h1>
+        <p>Acá dejamos a mano lo que hace falta para instalar Cobbleverse y entrar. Si algo no te sale, preguntá en Discord y lo vemos.</p>
+        <div class="datos">
+          <span>Servidor <b>Cobbleverse</b></span>
+          <span>Modpack <b>1.8.0</b></span>
+          <span>Comunidad <b>Steam Argentina</b></span>
+        </div>
+      </div>
+
+      <!-- launchers, los ultimos 2 son los q recomiendo yo -->
+      <section>
+        <h2>Primero, el launcher</h2>
+        <p class="sub">Estos son los que más se suelen usar. Te dejo también mis dos favoritos.</p>
+
+        <div class="launchers">
+          <a class="launcher" href="https://modrinth.com/app" target="_blank" rel="noopener">
+            <img src="assets/MODRITH.webp" alt="Modrinth">
+            <b>Modrinth</b>
+            <small>Launcher popular</small>
+          </a>
+          <a class="launcher" href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">
+            <img src="assets/CURSEFORGE.webp" alt="CurseForge">
+            <b>CurseForge</b>
+            <small>Launcher popular</small>
+          </a>
+          <a class="launcher" href="https://xmcl.app/" target="_blank" rel="noopener">
+            <span class="fav">Recomendado</span>
+            <img src="assets/XMLC.webp" alt="XMCL">
+            <b>XMCL</b>
+            <small>Recomendado por mí</small>
+          </a>
+          <a class="launcher" href="https://skmedix.pl/" target="_blank" rel="noopener">
+            <span class="fav">Recomendado</span>
+            <img src="assets/SKLAUNCHER.webp" alt="SKLauncher">
+            <b>SKLauncher</b>
+            <small>Recomendado por mí</small>
+          </a>
+        </div>
+      </section>
+
+      <!-- pasos. empiezan en el 02 xq el 01 es elegir el launcehr -->
+      <section id="instalacion">
+        <h2>Cómo sumarte</h2>
+        <p class="sub">Seguí esto tranqui, paso por paso. No tiene mucha vuelta.</p>
+
+        <div class="pasos">
+          <div class="paso">
+            <div class="num">02</div>
+            <div>
+              <h3>Descargá Cobbleverse <span class="junto">1.8.0<span class="info">
+                  <button class="info-btn" type="button" aria-label="Más información"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
+                  <span class="tip" role="tooltip">Solo si usás el launcher oficial de Minecraft. Si cambio la versión del modpack con cualquiera de los launchers de arriba se actualiza solo, pero si usás el oficial, siempre vas a tener que venir a descargarlo de acá</span>
+                </span></span>
+              </h3>
+              <p>Entrá a la página del modpack y descargá específicamente la versión 1.8.0.</p>
+            </div>
+            <a class="btn" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon/files/9743316" target="_blank" rel="noopener">Descargar ↗</a>
+          </div>
+
+          <div class="paso">
+            <div class="num">03</div>
+            <div>
+              <h3>Descargá los mods <span class="junto">adicionales<span class="info">
+                  <button class="info-btn" type="button" aria-label="Más información"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
+                  <span class="tip" role="tooltip">Esto es para cualquier launcher que uses. La lista se va a ir actualizando cada vez que se agreguen mods</span>
+                </span></span>
+              </h3>
+              <p>Este archivo contiene los mods necesarios para conectarte al servidor.</p>
+              <p class="chico" id="info-zip" hidden></p>
+            </div>
+            <div class="acciones">
+              <button class="btn sec" id="abrir-verificar" type="button">Verificar mis mods</button>
+              <a class="btn" href="mods.zip" download>↓ Descargar</a>
+            </div>
+          </div>
+
+          <div class="paso">
+            <div class="num">04</div>
+            <div>
+              <h3>Mové los archivos a la carpeta mods</h3>
+              <p>Descomprimí el archivo descargado y copiá su contenido dentro de la carpeta <b>mods</b> de tu instalación de Cobbleverse.</p>
+            </div>
+            <span class="tag">Carpeta /mods</span>
+          </div>
+
+          <div class="paso">
+            <div class="num">05</div>
+            <div>
+              <h3>Conectate al servidor</h3>
+              <p>Agregá esta dirección en Minecraft: Multijugador → Añadir servidor.</p>
+              <p class="chico" id="estado" hidden><span class="punto" id="punto"></span><span id="estado-txt"></span></p>
+            </div>
+            <button class="ip" id="copy-ip" type="button">stalling-riley.tun.ply.gg ⧉</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- TODO: ver si le pongo un footer o algo -->
+  </div>
+
+  <!-- ventanita del comprobador de mods. se abre con el boton del paso 03 -->
+  <dialog id="dlg-verificar">
+    <div class="dlg-in">
+      <button class="dlg-cerrar" id="cerrar-verificar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3>Verificar mis mods</h3>
+      <p class="dlg-txt">Elegí tu carpeta <b>mods</b> y te muestro cuáles de la lista ya tenés. Solo se leen los nombres de los archivos, no se sube nada.</p>
+      <button class="btn" id="elegir-carpeta" type="button">Elegir carpeta</button>
+      <input type="file" id="input-carpeta" webkitdirectory multiple hidden>
+
+      <div id="resultado" hidden>
+        <p class="resumen" id="resumen"></p>
+        <ul class="lista-mods" id="lista-mods"></ul>
+        <p class="nota-chica">Si un mod sale con la cruz pero tenés otra versión, bajá el zip de nuevo y reemplazalo.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- el cartelito de la ip, esta oculto hasta q se copia -->
+  <div class="toast" id="toast">¡IP copiada al portapapeles!</div>
+
+  <!-- lista de los mods del zip, la arma actualizar-lista.py -->
+  <script src="mods-lista.js"></script>
+  <script>
+    // copia la ip sin tener q seleccionarla. si el navegador no deja (pasa si abris el archivo suelto) muestra la ip en el cartel pa q la copien a mano
+    const ip = 'stalling-riley.tun.ply.gg';
+    const btnIp = document.getElementById('copy-ip');
+    const toast = document.getElementById('toast');
+
+    function mostrarToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // cartelitos de los "!". acomoda el cartel si se sale por los costados, y en el celu (sin hover) se abren con un toque
+    const infos = document.querySelectorAll('.info');
+
+    function acomodarTip(info) {
+      const tip = info.querySelector('.tip');
+      tip.style.setProperty('--shift', '0px');
+      const r = tip.getBoundingClientRect();
+      const ancho = document.documentElement.clientWidth;
+      const margen = 10;
+      let shift = 0;
+      if (r.left < margen) shift = margen - r.left;
+      else if (r.right > ancho - margen) shift = (ancho - margen) - r.right;
+      tip.style.setProperty('--shift', shift + 'px');
+    }
+
+    function cerrarInfos() {
+      infos.forEach(i => i.classList.remove('open'));
+    }
+
+    infos.forEach(info => {
+      const btn = info.querySelector('.info-btn');
+      info.addEventListener('mouseenter', () => acomodarTip(info));
+      btn.addEventListener('focus', () => acomodarTip(info));
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (window.matchMedia('(hover: hover)').matches) return; // en compu alcanza con el hover
+        const abierto = info.classList.contains('open');
+        cerrarInfos();
+        if (!abierto) {
+          acomodarTip(info);
+          info.classList.add('open');
+        }
+      });
+    });
+    document.addEventListener('click', cerrarInfos);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarInfos(); });
+
+    // ---- fecha y cantidad de mods del zip (vienen de mods-lista.js) ----
+    const infoZip = document.getElementById('info-zip');
+    if (typeof MODS_FECHA !== 'undefined') {
+      const [anio, mes, dia] = MODS_FECHA.split('-'); // ej "2026-12-21"
+      infoZip.textContent = MODS_ZIP.length + ' mods · actualizado el ' + dia + '/' + mes + '/' + anio;
+      infoZip.hidden = false;
+    }
+
+    // ---- estado del server ----
+    // le pregunta a la api de mcstatus.io si esta prendido y cuanta gente hay. si falla (sin internet, api caida) no muestra nada
+    const estado = document.getElementById('estado');
+    const punto = document.getElementById('punto');
+    const estadoTxt = document.getElementById('estado-txt');
+
+    function verEstado() {
+      const ctrl = new AbortController();
+      const corte = setTimeout(() => ctrl.abort(), 6000); // si tarda mas de 6 seg lo dejamos
+      fetch('https://api.mcstatus.io/v2/status/java/' + ip, { signal: ctrl.signal })
+        .then(r => r.json())
+        .then(d => {
+          clearTimeout(corte);
+          estado.hidden = false;
+          if (d.online) {
+            const n = d.players ? d.players.online : 0;
+            punto.className = 'punto on';
+            estadoTxt.textContent = 'Online · ' + n + (n === 1 ? ' jugador' : ' jugadores');
+          } else {
+            punto.className = 'punto off';
+            estadoTxt.textContent = 'El server está apagado ahora';
+          }
+        })
+        .catch(() => { estado.hidden = true; });
+    }
+    verEstado();
+    setInterval(() => { if (!document.hidden) verEstado(); }, 60000); // se actualiza solo cada 1 min
+
+    // ---- comprobador de mods ----
+    // compara los nombres de los .jar de la carpeta q elige el usuario con los del zip (MODS_ZIP)
+    const dlg = document.getElementById('dlg-verificar');
+    const inputCarpeta = document.getElementById('input-carpeta');
+    const cajaResultado = document.getElementById('resultado');
+    const resumen = document.getElementById('resumen');
+    const listaMods = document.getElementById('lista-mods');
+
+    const iconoSi = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Lo tenés"><circle cx="12" cy="12" r="10"/><polyline points="7.5 12.5 10.5 15.5 16.5 9"/></svg>';
+    const iconoNo = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Te falta"><circle cx="12" cy="12" r="10"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>';
+
+    // nombre del mod sin la version, pa saber si tiene otra version del mismo mod
+    function baseMod(nombre) {
+      const n = nombre.toLowerCase().replace(/\.jar$/, '');
+      const m = n.match(/^(.*?)[-_](?=\d)/);
+      return m ? m[1] : n;
+    }
+
+    function comparar(archivos) {
+      const jars = archivos.map(f => f.name).filter(n => n.toLowerCase().endsWith('.jar'));
+      const tengo = new Set(jars.map(n => n.toLowerCase()));
+
+      listaMods.innerHTML = '';
+      cajaResultado.hidden = false;
+      resumen.className = 'resumen';
+
+      if (jars.length === 0) {
+        resumen.textContent = 'No encontré ningún .jar en esa carpeta. Fijate de elegir la carpeta mods.';
+        return;
+      }
+
+      const faltan = [];
+      const estan = [];
+      MODS_ZIP.forEach(mod => {
+        if (tengo.has(mod.toLowerCase())) estan.push(mod);
+        else faltan.push(mod);
+      });
+
+      // primero los q faltan, q es lo q importa
+      faltan.forEach(mod => agregarItem(mod, false, jars.find(j => baseMod(j) === baseMod(mod))));
+      estan.forEach(mod => agregarItem(mod, true));
+
+      if (faltan.length === 0) {
+        resumen.textContent = 'Tenés todos los mods (' + estan.length + ' de ' + MODS_ZIP.length + ')';
+        resumen.classList.add('todo-ok');
+      } else {
+        resumen.textContent = 'Te ' + (faltan.length === 1 ? 'falta 1 mod' : 'faltan ' + faltan.length + ' mods') + ' (tenés ' + estan.length + ' de ' + MODS_ZIP.length + ')';
+        resumen.classList.add('faltan');
+      }
+    }
+
+    function agregarItem(mod, lo_tiene, otraVersion) {
+      const li = document.createElement('li');
+      li.className = lo_tiene ? 'si' : 'no';
+      li.innerHTML = lo_tiene ? iconoSi : iconoNo;
+      const txt = document.createElement('span');
+      const nombre = document.createElement('span');
+      nombre.className = 'nombre';
+      nombre.textContent = mod;
+      txt.appendChild(nombre);
+      if (otraVersion) {
+        const otra = document.createElement('span');
+        otra.className = 'otra';
+        otra.textContent = 'Tenés otra versión: ' + otraVersion;
+        txt.appendChild(otra);
+      }
+      li.appendChild(txt);
+      listaMods.appendChild(li);
+    }
+
+    document.getElementById('abrir-verificar').addEventListener('click', () => {
+      cajaResultado.hidden = true;
+      dlg.showModal();
+    });
+    document.getElementById('cerrar-verificar').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // click afuera cierra
+    document.getElementById('elegir-carpeta').addEventListener('click', () => inputCarpeta.click());
+    inputCarpeta.addEventListener('change', () => {
+      comparar(Array.from(inputCarpeta.files));
+      inputCarpeta.value = ''; // asi se puede volver a elegir la misma carpeta
+    });
+
+    btnIp.addEventListener('click', () => {
+      if (!navigator.clipboard) {
+        mostrarToast('IP: ' + ip);
+        return;
+      }
+      navigator.clipboard.writeText(ip)
+        .then(() => mostrarToast('¡IP copiada al portapapeles!'))
+        .catch(() => mostrarToast('IP: ' + ip));
+    });
+  </script>
+</body>
+</html>
