@@ -1,0 +1,53 @@
+# Cuando subo un mods.zip nuevo, arma solo el mods-lista.js para no tener que dependende de un actulizador aparte
+# (hace lo mismo q el actualizar-lista.bat pero en la nube)
+name: Actualizar lista de mods
+
+on:
+  push:
+    paths:
+      - '**/mods.zip'
+  workflow_dispatch:   # tambien se puede correr a mano desde la pestaña Actions
+
+permissions:
+  contents: write      # pa q pueda guardar el mods-lista.js
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Armar mods-lista.js
+        run: |
+          python3 - <<'EOF'
+          import os, json, zipfile, datetime
+          from zoneinfo import ZoneInfo
+
+          # busca el mods.zip, esté en la raiz o en una carpeta
+          zips = []
+          for carpeta, subs, archivos in os.walk('.'):
+              subs[:] = [s for s in subs if s != '.git']
+              if 'mods.zip' in archivos:
+                  zips.append(os.path.join(carpeta, 'mods.zip'))
+
+          if len(zips) != 1:
+              raise SystemExit('esperaba un solo mods.zip y encontre: ' + str(zips))
+
+          z = zipfile.ZipFile(zips[0])
+          mods = sorted(os.path.basename(n) for n in z.namelist() if n.lower().endswith('.jar'))
+          hoy = datetime.datetime.now(ZoneInfo('America/Argentina/Buenos_Aires')).date()
+
+          salida = os.path.join(os.path.dirname(zips[0]), 'mods-lista.js')
+          with open(salida, 'w', encoding='utf-8') as f:
+              f.write('// generado solo por github (actualizar-lista.yml), no tocar a mano\n')
+              f.write('const MODS_FECHA = "' + str(hoy) + '"; // dia en q se subio el zip\n')
+              f.write('const MODS_ZIP = ' + json.dumps(mods, indent=2, ensure_ascii=False) + ';\n')
+          print('listo,', len(mods), 'mods ->', salida)
+          EOF
+
+      - name: Subir el cambio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "actualizo la lista de mods" && git push)
