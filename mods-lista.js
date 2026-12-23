@@ -1,4 +1,4 @@
-// generado con actualizar-lista.py, no tocar a mano
+// generado con actualizar-lista.bat, no tocar a mano (reempalcé el py por un bat para mas dinamismo)
 const MODS_FECHA = "2026-12-21"; // dia en q se corrio el script
 const MODS_ZIP = [
   "OctoLib-FABRIC-0.6.3.3-1.21.jar",
