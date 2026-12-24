@@ -180,6 +180,43 @@
     .lista-mods .otra { display: block; color: var(--gris); font-family: "Rubik", Arial, sans-serif; margin-top: 2px; }
     .nota-chica { margin: 12px 0 0; color: var(--gris); font-size: 12px; }
 
+        /* paso 03: el cuadro y el boton del changelog afuera, al lado */
+    .fila-paso { display: flex; align-items: center; gap: 10px; }
+    .fila-paso .paso { flex: 1; min-width: 0; }
+    .cl { position: relative; }
+    .cl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      color: var(--gris);
+      cursor: pointer;
+    }
+    .cl-btn:hover, .cl-btn:focus-visible { color: var(--celeste); border-color: var(--celeste); outline: none; }
+    .cl-btn svg { display: block; width: 20px; height: 20px; }
+    /* el cartelito de este es chico y va pegado a la derecha */
+    .tip.corto { width: auto; white-space: nowrap; padding: 6px 12px; left: auto; right: 0; transform: none; }
+    .tip.corto::after { left: auto; right: 14px; transform: translate(0, -5px) rotate(45deg); }
+    .cl-btn:focus-visible + .tip { opacity: 1; visibility: visible; }
+    @media (hover: hover) {
+      .cl:hover .tip { opacity: 1; visibility: visible; }
+    }
+
+    /* contenido de la ventana del changelog */
+    .cl-lista { max-height: 400px; overflow-y: auto; }
+    .cl-vacio { margin: 0; color: var(--gris); font-size: 14px; }
+    .cl-dia { margin-bottom: 20px; }
+    .cl-dia:last-child { margin-bottom: 0; }
+    .cl-fecha { margin: 0 0 10px; font-weight: 500; font-size: 15px; }
+    .cl-grupo { margin-bottom: 10px; }
+    .cl-grupo h4 { margin: 0 0 5px; font-size: 12px; font-weight: 500; color: var(--gris); }
+    .cl-grupo .lista-mods { max-height: none; overflow: visible; }
+    .lista-mods .up svg { color: var(--celeste); }
+
     /* el "!" con el cartelito. el --shift lo cambia el js pa q no se salga de la pantalla en el celu */
     .junto { white-space: nowrap; }  /* pa q el icono no se baje solo a otra linea */
     .info { position: relative; display: inline-block; vertical-align: middle; margin-left: 4px; }
@@ -359,6 +396,8 @@
             <a class="btn" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon/files/9743316" target="_blank" rel="noopener">Descargar ↗</a>
           </div>
 
+          <div class="fila-paso">
+            
           <div class="paso">
             <div class="num">03</div>
             <div>
@@ -375,6 +414,13 @@
               <a class="btn" href="mods.zip" download>↓ Descargar</a>
             </div>
           </div>
+          <!-- boton del changelog-->
+          <span class="cl">
+            <button class="cl-btn" id="abrir-changelog" type="button" aria-label="Changelog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><line x1="4" y1="6" x2="4.01" y2="6"/><line x1="4" y1="12" x2="4.01" y2="12"/><line x1="4" y1="18" x2="4.01" y2="18"/></svg></button>
+            <span class="tip corto" role="tooltip">Changelog</span>
+          </span>
+          </div>
+            
 
           <div class="paso">
             <div class="num">04</div>
@@ -589,6 +635,88 @@
       comparar(Array.from(inputCarpeta.files));
       inputCarpeta.value = ''; // asi se puede volver a elegir la misma carpeta
     });
+
+    // ---- changelog ----
+    // lee MODS_CAMBIOS (lo arma el .bat o el action de github cada vez q cambia el zip)
+    const dlgCl = document.getElementById('dlg-changelog');
+    const listaCl = document.getElementById('cl-lista');
+
+    const svgCl = (dibujo, label) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="' + label + '"><circle cx="12" cy="12" r="10"/>' + dibujo + '</svg>';
+    const iconoMas = svgCl('<line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>', 'Agregado');
+    const iconoMenos = svgCl('<line x1="8" y1="12" x2="16" y2="12"/>', 'Eliminado');
+    const iconoAct = svgCl('<line x1="8" y1="12" x2="16" y2="12"/><polyline points="12.5 8.5 16 12 12.5 15.5"/>', 'Actualizado');
+
+    function fechaLinda(f) {
+      const p = f.split('-');
+      return p[2] + '/' + p[1] + '/' + p[0];
+    }
+
+    // items: nombres de mods, o {antes, ahora} si es un mod actualizado
+    function grupoCl(titulo, items, clase, icono) {
+      const caja = document.createElement('div');
+      caja.className = 'cl-grupo';
+      const h = document.createElement('h4');
+      h.textContent = titulo;
+      caja.appendChild(h);
+
+      const ul = document.createElement('ul');
+      ul.className = 'lista-mods';
+      items.forEach(it => {
+        const li = document.createElement('li');
+        li.className = clase;
+        li.innerHTML = icono;
+        const txt = document.createElement('span');
+        const nombre = document.createElement('span');
+        nombre.className = 'nombre';
+        nombre.textContent = typeof it === 'string' ? it : it.ahora;
+        txt.appendChild(nombre);
+        if (typeof it !== 'string') {
+          const antes = document.createElement('span');
+          antes.className = 'otra';
+          antes.textContent = 'Antes: ' + it.antes;
+          txt.appendChild(antes);
+        }
+        li.appendChild(txt);
+        ul.appendChild(li);
+      });
+      caja.appendChild(ul);
+      return caja;
+    }
+
+    function armarChangelog() {
+      listaCl.innerHTML = '';
+      const cambios = (typeof MODS_CAMBIOS !== 'undefined') ? MODS_CAMBIOS : [];
+
+      if (cambios.length === 0) {
+        const vacio = document.createElement('p');
+        vacio.className = 'cl-vacio';
+        vacio.textContent = 'Todavía no hay cambios registrados. Van a aparecer acá cuando se suba un zip nuevo.';
+        listaCl.appendChild(vacio);
+        return;
+      }
+
+      cambios.forEach(c => {
+        const dia = document.createElement('div');
+        dia.className = 'cl-dia';
+        const f = document.createElement('p');
+        f.className = 'cl-fecha';
+        f.textContent = fechaLinda(c.fecha);
+        dia.appendChild(f);
+
+        if ((c.agregados || []).length) dia.appendChild(grupoCl('Agregados', c.agregados, 'si', iconoMas));
+        if ((c.eliminados || []).length) dia.appendChild(grupoCl('Eliminados', c.eliminados, 'no', iconoMenos));
+        if ((c.actualizados || []).length) dia.appendChild(grupoCl('Actualizados', c.actualizados, 'up', iconoAct));
+        listaCl.appendChild(dia);
+      });
+    }
+
+    document.getElementById('abrir-changelog').addEventListener('click', () => {
+      armarChangelog();
+      listaCl.scrollTop = 0;
+      dlgCl.showModal();
+    });
+    document.getElementById('cerrar-changelog').addEventListener('click', () => dlgCl.close());
+    dlgCl.addEventListener('click', e => { if (e.target === dlgCl) dlgCl.close(); });
 
     btnIp.addEventListener('click', () => {
       if (!navigator.clipboard) {
