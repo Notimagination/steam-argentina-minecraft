@@ -1,5 +1,5 @@
-# Cuando subo un mods.zip nuevo, arma solo el mods-lista.js para no tener que dependende de un actulizador aparte
-# (hace lo mismo q el actualizar-lista.bat pero en la nube)
+# Cuando se sube un mods.zip nuevo, arma solo el mods-lista.js
+# (lista de mods, fecha y changelog). Hace lo mismo q el actualizar-lista.bat pero en la nube
 name: Actualizar lista de mods
 
 on:
@@ -20,7 +20,7 @@ jobs:
       - name: Armar mods-lista.js
         run: |
           python3 - <<'EOF'
-          import os, json, zipfile, datetime
+          import os, re, json, zipfile, datetime
           from zoneinfo import ZoneInfo
 
           # busca el mods.zip, esté en la raiz o en una carpeta
@@ -33,16 +33,57 @@ jobs:
           if len(zips) != 1:
               raise SystemExit('esperaba un solo mods.zip y encontre: ' + str(zips))
 
-          z = zipfile.ZipFile(zips[0])
-          mods = sorted(os.path.basename(n) for n in z.namelist() if n.lower().endswith('.jar'))
+          zip_path = zips[0]
+          js_path = os.path.join(os.path.dirname(zip_path), 'mods-lista.js')
+
+          z = zipfile.ZipFile(zip_path)
+          nuevos = sorted((os.path.basename(n) for n in z.namelist() if n.lower().endswith('.jar')), key=str.lower)
+
+          # lo q habia antes en el mods-lista.js (anda con el formato viejo y con el nuevo)
+          viejos = None
+          cambios = []
+          if os.path.exists(js_path):
+              texto = open(js_path, encoding='utf-8').read()
+              m = re.search(r'const MODS_ZIP = (\[.*?\]);', texto, re.S)
+              if m:
+                  viejos = json.loads(m.group(1))
+              m = re.search(r'const MODS_CAMBIOS = (\[.*?\]);', texto, re.S)
+              if m:
+                  cambios = json.loads(m.group(1))
+
+          # nombre del mod sin la version, pa detectar los q solo se actualizaron
+          def base(n):
+              n = re.sub(r'\.jar$', '', n.lower())
+              m = re.match(r'^(.*?)[-_](?=\d)', n)
+              return m.group(1) if m else n
+
           hoy = datetime.datetime.now(ZoneInfo('America/Argentina/Buenos_Aires')).date()
 
-          salida = os.path.join(os.path.dirname(zips[0]), 'mods-lista.js')
-          with open(salida, 'w', encoding='utf-8') as f:
+          if viejos is not None:
+              agregados = [n for n in nuevos if n not in viejos]
+              eliminados = [n for n in viejos if n not in nuevos]
+              actualizados = []
+              for e in list(eliminados):
+                  for a in agregados:
+                      if base(a) == base(e):
+                          actualizados.append({'antes': e, 'ahora': a})
+                          eliminados.remove(e)
+                          agregados.remove(a)
+                          break
+              if agregados or eliminados or actualizados:
+                  cambios.insert(0, {
+                      'fecha': str(hoy),
+                      'agregados': agregados,
+                      'eliminados': eliminados,
+                      'actualizados': actualizados,
+                  })
+
+          with open(js_path, 'w', encoding='utf-8') as f:
               f.write('// generado solo por github (actualizar-lista.yml), no tocar a mano\n')
               f.write('const MODS_FECHA = "' + str(hoy) + '"; // dia en q se subio el zip\n')
-              f.write('const MODS_ZIP = ' + json.dumps(mods, indent=2, ensure_ascii=False) + ';\n')
-          print('listo,', len(mods), 'mods ->', salida)
+              f.write('const MODS_ZIP = ' + json.dumps(nuevos, ensure_ascii=False) + ';\n')
+              f.write('const MODS_CAMBIOS = ' + json.dumps(cambios, ensure_ascii=False) + ';\n')
+          print('listo,', len(nuevos), 'mods,', len(cambios), 'cambios registrados')
           EOF
 
       - name: Subir el cambio
