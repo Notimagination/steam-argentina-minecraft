@@ -56,7 +56,7 @@
 
     /* boton github */
     .top-links { display: flex; align-items: center; gap: 18px; }
-    .gh { color: var(--gris); }
+    .gh { display: block; color: var(--gris); }
     .gh:hover { color: var(--texto); }
     .gh svg { display: block; width: 20px; height: 20px; }
 
@@ -179,6 +179,10 @@
     .lista-mods .nombre { font-family: Consolas, "Courier New", monospace; word-break: break-all; }
     .lista-mods .otra { display: block; color: var(--gris); font-family: "Rubik", Arial, sans-serif; margin-top: 2px; }
     .nota-chica { margin: 12px 0 0; color: var(--gris); font-size: 12px; }
+    .btn[hidden] { display: none; }
+    #bajar-faltantes { margin-bottom: 14px; }
+    #msg-faltantes { margin: 0 0 14px; }
+    .btn:disabled { opacity: .6; cursor: default; filter: none; }
 
         /* paso 03: el cuadro y el boton del changelog afuera, al lado */
     .fila-paso { display: flex; align-items: center; gap: 10px; }
@@ -200,9 +204,11 @@
     .cl-btn:hover, .cl-btn:focus-visible { color: var(--celeste); border-color: var(--celeste); outline: none; }
     .cl-btn svg { display: block; width: 20px; height: 20px; }
     /* el cartelito de este es chico y va pegado a la derecha */
-    .tip.corto { width: auto; white-space: nowrap; padding: 6px 12px; left: auto; right: 0; transform: none; }
-    .tip.corto::after { left: auto; right: 14px; transform: translate(0, -5px) rotate(45deg); }
-    .cl-btn:focus-visible + .tip { opacity: 1; visibility: visible; }
+    .tip.corto { width: auto; white-space: nowrap; padding: 6px 12px; }
+    /* el de github va abajo xq arriba no hay lugar, esta pegado al borde de la pagina */
+    .tip.abajo { bottom: auto; top: calc(100% + 10px); }
+    .tip.abajo::after { top: auto; bottom: 100%; border: 0; border-left: 1px solid #35475c; border-top: 1px solid #35475c; transform: translate(-50%, 5px) rotate(45deg); }
+    .cl-btn:focus-visible + .tip, .gh:focus-visible + .tip { opacity: 1; visibility: visible; }
     @media (hover: hover) {
       .cl:hover .tip { opacity: 1; visibility: visible; }
     }
@@ -329,8 +335,12 @@
       </a>
       <div class="top-links">
   <a class="guia" href="#instalacion">Guía de instalación ↓</a>
-  <a class="gh" href="https://github.com/Notimagination/steam-argentina-minecraft/tree/main" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+         <span class="cl">
+        <a class="gh" href="https://github.com/Notimagination/steam-argentina-minecraft/tree/main" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+        <span class="tip corto abajo" role="tooltip">GitHub</span>
+        </span>
   </a>
 </div>
     </header>
@@ -459,6 +469,8 @@
 
       <div id="resultado" hidden>
         <p class="resumen" id="resumen"></p>
+        <button class="btn" id="bajar-faltantes" type="button" hidden>Descargar faltantes</button>
+        <p class="nota-chica" id="msg-faltantes" hidden></p>
         <ul class="lista-mods" id="lista-mods"></ul>
         <p class="nota-chica">Si un mod sale con la cruz pero tenés otra versión, bajá el zip de nuevo y reemplazalo.</p>
       </div>
@@ -500,10 +512,13 @@
       tip.style.setProperty('--shift', '0px');
       const r = tip.getBoundingClientRect();
       const ancho = document.documentElement.clientWidth;
+      const caja = document.querySelector('.wrap').getBoundingClientRect(); // el .wrap recorta lo q se salee
       const margen = 10;
+      const izq = Math.max(caja.left, 0) + margen;
+      const der = Math.min(caja.right, ancho) - margen;
       let shift = 0;
-      if (r.left < margen) shift = margen - r.left;
-      else if (r.right > ancho - margen) shift = (ancho - margen) - r.right;
+      if (r.left < izq) shift = izq - r.left;
+      else if (r.right > der) shift = der - r.right;
       tip.style.setProperty('--shift', shift + 'px');
     }
 
@@ -525,6 +540,10 @@
           info.classList.add('open');
         }
       });
+    });
+    document.querySelectorAll('.cl').forEach(c => {
+      c.addEventListener('mouseenter', () => acomodarTip(c));
+      c.querySelector('a, button').addEventListener('focus', () => acomodarTip(c));
     });
     document.addEventListener('click', cerrarInfos);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarInfos(); });
@@ -590,6 +609,8 @@
       listaMods.innerHTML = '';
       cajaResultado.hidden = false;
       resumen.className = 'resumen';
+      btnFaltantes.hidden = true;
+      msgFaltantes.hidden = true;
 
       if (jars.length === 0) {
         resumen.textContent = 'No encontré ningún .jar en esa carpeta. Fijate de elegir la carpeta mods.';
@@ -606,6 +627,9 @@
       // primero los q faltan, q es lo q importa
       faltan.forEach(mod => agregarItem(mod, false, jars.find(j => baseMod(j) === baseMod(mod))));
       estan.forEach(mod => agregarItem(mod, true));
+      faltantesActuales = faltan;
+      btnFaltantes.textContent = 'Descargar faltantes (' + faltan.length + ')';
+      btnFaltantes.hidden = faltan.length === 0;
 
       if (faltan.length === 0) {
         resumen.textContent = 'Tenés todos los mods (' + estan.length + ' de ' + MODS_ZIP.length + ')';
@@ -634,6 +658,64 @@
       li.appendChild(txt);
       listaMods.appendChild(li);
     }
+
+    // ---- bajar solo los mods q faltan (pues chad, no?)----
+    // saca los .jar q faltan del mods.zip y arma un zip nuevo aca mismo en el navegador
+    // usa la libreria jszip, se carga de internet recien cuando se aprieta el boton (asi no pesa al abrir la pagina)
+    const btnFaltantes = document.getElementById('bajar-faltantes');
+    const msgFaltantes = document.getElementById('msg-faltantes');
+    let faltantesActuales = [];
+
+    function cargarJSZip() {
+      if (window.JSZip) return Promise.resolve();
+      return new Promise((ok, mal) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+        s.onload = ok;
+        s.onerror = () => mal(new Error('no cargo jszip'));
+        document.head.appendChild(s);
+      });
+    }
+
+    function avisoFaltantes(txt) {
+      msgFaltantes.textContent = txt;
+      msgFaltantes.hidden = false;
+    }
+
+    btnFaltantes.addEventListener('click', async () => {
+      btnFaltantes.disabled = true;
+      avisoFaltantes('Armando el zip, esperá un toque...');
+      try {
+        await cargarJSZip();
+        const resp = await fetch('mods.zip');
+        if (!resp.ok) throw new Error('no baja el mods.zip');
+        const origen = await JSZip.loadAsync(await resp.arrayBuffer());
+
+        const buscados = new Set(faltantesActuales);
+        const nuevo = new JSZip();
+        let cantidad = 0;
+        origen.forEach((ruta, archivo) => {
+          if (archivo.dir || !buscados.has(ruta.split('/').pop())) return;
+          nuevo.file(ruta, archivo.async('uint8array')); // misma ruta q en el zip original (mods/loquesea.jar)
+          cantidad++;
+        });
+        if (cantidad === 0) throw new Error('no encontre los mods en el zip');
+
+        // los jar ya vienen comprimidos, asi q no los comprimo de nuevo
+        const blob = await nuevo.generateAsync({ type: 'blob', compression: 'STORE' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'mods-faltantes.zip';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        avisoFaltantes('Listo, se bajó mods-faltantes.zip con ' + cantidad + (cantidad === 1 ? ' mod' : ' mods') + '. Descomprimilo y copiá los .jar a tu carpeta mods.');
+      } catch (err) {
+        avisoFaltantes('No pude armar el zip. Si abriste la página desde el archivo suelto no anda, probá desde la web. Si sigue igual, bajá el zip completo.');
+      }
+      btnFaltantes.disabled = false;
+    });
 
     document.getElementById('abrir-verificar').addEventListener('click', () => {
       cajaResultado.hidden = true;
