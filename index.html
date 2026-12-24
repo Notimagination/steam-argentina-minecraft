@@ -183,6 +183,7 @@
         /* paso 03: el cuadro y el boton del changelog afuera, al lado */
     .fila-paso { display: flex; align-items: center; gap: 10px; }
     .fila-paso .paso { flex: 1; min-width: 0; }
+    .pasos > .paso { margin-right: 50px; }
     .cl { position: relative; }
     .cl-btn {
       display: flex;
@@ -466,6 +467,16 @@
 
   <!-- el cartelito de la ip, esta oculto hasta q se copia -->
   <div class="toast" id="toast">¡IP copiada al portapapeles!</div>
+
+    <!-- ventanita del changelog, igual a la del verificador -->
+  <dialog id="dlg-changelog">
+    <div class="dlg-in">
+      <button class="dlg-cerrar" id="cerrar-changelog" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+      <h3>Changelog</h3>
+      <p class="dlg-txt">Los cambios que tuvo el zip de mods, del más nuevo al más viejo.</p>
+      <div class="cl-lista" id="cl-lista"></div>
+    </div>
+  </dialog>
 
   <!-- lista de los mods del zip, la arma actualizar-lista.py -->
   <script src="mods-lista.js"></script>
