@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de configuración — Steam Argentina</title>
+  <link rel="icon" href="assets/STEAM.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* mismos colores q el index, si se cambia uno hay q cambiarlo en los 2 */
+    :root {
+      --bg: #0e1620;
+      --card: #16212e;
+      --borde: #263648;
+      --texto: #eef3f8;
+      --gris: #8fa1b5;
+      --celeste: #74acdf;
+      --sol: #f6b40e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--texto);
+      font-family: "Rubik", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* header, igual al del index */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; }
+    .logo img { width: 34px; height: 34px; border-radius: 6px; }
+    .volver { color: var(--gris); font-size: 14px; }
+    .volver:hover { color: var(--texto); text-decoration: underline; }
+
+    h1 { font-size: 40px; line-height: 1.15; margin: 50px 0 12px; }
+    h1 span { color: var(--celeste); }
+    .intro { max-width: 640px; margin: 0 0 36px; color: #b5c4d4; font-size: 16px; }
+    .intro b { color: var(--texto); font-weight: 500; }
+
+    /* los 3 pasos */
+    .paso {
+      background: var(--card);
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .cab { display: flex; gap: 16px; align-items: flex-start; }
+    .num { flex: 0 0 50px; font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--celeste); }
+    .paso h3 { font-size: 18px; font-weight: 500; margin: 0 0 4px; }
+    .paso p { margin: 0; color: var(--gris); font-size: 14px; }
+    .paso p b { color: var(--texto); font-weight: 500; }
+
+    /* la captura va abajo del texto, al hacer click se abre grande */
+    .captura { display: block; margin-top: 18px; }
+    .captura img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+    }
+    .captura:hover img { border-color: var(--celeste); }
+
+    /* la nota del final. no tan grande pero q se vea */
+    .nota {
+      margin-top: 30px;
+      padding: 16px 18px;
+      border: 1px solid #5c4710;
+      background: rgba(246, 180, 14, .07);
+      border-radius: 8px;
+      font-size: 14px;
+      color: #c4d0dd;
+    }
+    .nota .etq { color: var(--sol); font-weight: 600; }
+    .nota a { color: var(--celeste); text-decoration: underline; }
+    .nota b { font-weight: 600; }
+
+    /* colores de cada launcher, sacados de sus iconos */
+    .c-sk {
+      background: linear-gradient(90deg, #b072ff, #5b86ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .c-modrinth { color: #1bd96a; }
+    .c-curse { color: #f16436; }
+    .c-xmcl { color: #e3e6ec; }
+
+    .abajo { margin: 34px 0 0; font-size: 14px; }
+    .abajo a { color: var(--gris); }
+    .abajo a:hover { color: var(--texto); text-decoration: underline; }
+
+    /* celu */
+    @media (max-width: 700px) {
+      h1 { font-size: 30px; margin-top: 36px; }
+      .paso { padding: 16px; }
+      .cab { gap: 12px; }
+      .num { flex-basis: 36px; font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- arriba, logo y link pa volver -->
+    <header class="top">
+      <a class="logo" href="index.html">
+        <img src="assets/STEAM.webp" alt="Steam">
+        Steam Argentina
+      </a>
+      <a class="volver" href="index.html">← Volver al inicio</a>
+    </header>
+
+    <main>
+      <h1>Guía de <span>configuración</span></h1>
+      <p class="intro">Esto es muy parecido para todos los launchers, pero acá lo hago con <b>XMCL</b> (X Minecraft Launcher) de ejemplo. Son solo 3 pasos.</p>
+
+      <!-- paso 1 -->
+      <div class="paso">
+        <div class="cab">
+          <div class="num">01</div>
+          <div>
+            <h3>Andá al icono del mercado</h3>
+            <p>Lo vas a ver en la barra de la izquierda, abajo del icono de usuario.</p>
+          </div>
+        </div>
+        <a class="captura" href="assets/GUIA_PASO1.webp" target="_blank" rel="noopener">
+          <img src="assets/GUIA_PASO1.webp" alt="XMCL, con el icono del mercado marcado en rojo abajo del icono de usuario" loading="lazy">
+        </a>
+      </div>
+
+      <!-- paso 2 -->
+      <div class="paso">
+        <div class="cab">
+          <div class="num">02</div>
+          <div>
+            <h3>Buscá el modpack Cobbleverse</h3>
+            <p>Te van a aparecer 2 modpacks iguales. Son lo mismo, lo único que cambia es dónde está subido (Modrinth o CurseForge). Ninguno tiene ventaja ni desventaja, así que da igual cuál elijas.</p>
+          </div>
+        </div>
+        <a class="captura" href="assets/GUIA_PASO2.webp" target="_blank" rel="noopener">
+          <img src="assets/GUIA_PASO2.webp" alt="Búsqueda de Cobbleverse en XMCL, con los dos resultados iguales marcados" loading="lazy">
+        </a>
+      </div>
+
+      <!-- paso 3 -->
+      <div class="paso">
+        <div class="cab">
+          <div class="num">03</div>
+          <div>
+            <h3>Dale al botón de instalar</h3>
+            <p>Ahí te va a preguntar qué versión querés descargar. Elegí la <b>1.8.0</b> y la instalás. Y ya está, eso es todo.</p>
+          </div>
+        </div>
+        <a class="captura" href="assets/GUIA_PASO3.webp" target="_blank" rel="noopener">
+          <img src="assets/GUIA_PASO3.webp" alt="Ventana de instalación de XMCL con la versión 1.8.0 de Cobbleverse marcada" loading="lazy">
+        </a>
+      </div>
+
+      <!-- nota del final -->
+      <div class="nota">
+        <span class="etq">Nota:</span> Si usás <b class="c-sk">SKLauncher</b> o el launcher original, estos no poseen actualizador de modpacks automático, por lo cual, en caso de que algún día decida cambiar la versión, vas a tener que bajarla de nuevo (la voy a subir <a href="index.html#instalacion">acá</a> igual). Si usás <b class="c-modrinth">Modrinth</b>, <b class="c-curse">CurseForge</b> o <b class="c-xmcl">XMCL</b>, estos poseen actualiación automática (ojo, solo actualizar cuando YO publique que se actualizó, caso contrario, podría no funcionarte).
+      </div>
+
+      <p class="abajo"><a href="index.html#instalacion">← Volver a la guía de instalación</a></p>
+    </main>
+
+  </div>
+</body>
+</html>
