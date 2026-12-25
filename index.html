@@ -192,6 +192,7 @@
       .btn:hover { filter: brightness(1.12); }
       .btn.sec { background: none; color: var(--texto); border: 1px solid #3f5169; border-radius: 20px; height: 40px; padding: 0 20px; }
       .btn.sec:hover { filter: none; border-color: var(--celeste); }
+      #elegir-carpeta { border-radius: 20px; height: 40px; padding: 0 20px; }
         /* boton descargar: el texto sube y aparece el icono (sacado de un ejemplo q vi) */
       .btn-desc {
       display: inline-grid;
@@ -479,7 +480,7 @@
               </h3>
               <p>Entrá a la página del modpack y descargá específicamente la versión 1.8.0.</p>
             </div>
-           <a class="btn btn-desc" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon/files/9743316" target="_blank" rel="noopener"><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </a>
+           <a class="btn btn-desc" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon/files/9743316" target="_blank" rel="noopener"><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> </a>
           </div>
 
           <div class="fila-paso">
@@ -497,7 +498,7 @@
             </div>
             <div class="acciones">
               <button class="btn sec" id="abrir-verificar" type="button">Verificar mis mods</button>
-              <a class="btn btn-desc" href="mods.zip" download><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </a>
+              <span class="cl"><a class="btn btn-desc" href="mods.zip" download><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </a><span class="tip corto" id="peso-zip">mods.zip</span></span>
             </div>
           </div>
           <!-- boton del changelog-->
@@ -625,6 +626,12 @@
 
     // ---- fecha y cantidad de mods del zip (vienen de mods-lista.js) ----
     const infoZip = document.getElementById('info-zip');
+    // peso del zip pal cartelito del boton, lo saco del header
+    fetch('mods.zip', { method: 'HEAD' }).then(r => {
+    const bytes = parseInt(r.headers.get('content-length'), 10);
+    if (!r.ok || !bytes) return;
+    document.getElementById('peso-zip').textContent = 'Peso: ' + (bytes / 1048576).toFixed(1).replace('.', ',') + ' MB';
+  }).catch(() => {}); // si falla queda el texto de antes
     if (typeof MODS_FECHA !== 'undefined') {
       const [anio, mes, dia] = MODS_FECHA.split('-'); // ej "2026-12-21"
       infoZip.textContent = MODS_ZIP.length + ' mods · actualizado el ' + dia + '/' + mes + '/' + anio;
