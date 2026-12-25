@@ -242,6 +242,14 @@
     .resumen.todo-ok { color: var(--verde); }
     .resumen.faltan { color: #ff8080; }
     .lista-mods { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--borde); border-radius: 8px; }
+  
+    .lista-mods::-webkit-scrollbar, .cl-lista::-webkit-scrollbar { width: 10px; }
+    .lista-mods::-webkit-scrollbar-track, .cl-lista::-webkit-scrollbar-track { background: transparent; margin: 6px 0; }
+    .lista-mods::-webkit-scrollbar-thumb, .cl-lista::-webkit-scrollbar-thumb { background: #3f5169; border: 3px solid transparent; background-clip: padding-box; border-radius: 6px; }
+    .lista-mods::-webkit-scrollbar-thumb:hover, .cl-lista::-webkit-scrollbar-thumb:hover { background: var(--celeste); background-clip: padding-box; }
+    @supports not selector(::-webkit-scrollbar) {
+      .lista-mods, .cl-lista { scrollbar-width: thin; scrollbar-color: #3f5169 transparent; } /* firefox */
+    }
     .lista-mods li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--borde); font-size: 13px; }
     .lista-mods li:last-child { border-bottom: 0; }
     .lista-mods svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 1px; }
@@ -251,7 +259,8 @@
     .lista-mods .otra { display: block; color: var(--gris); font-family: "Rubik", Arial, sans-serif; margin-top: 2px; }
     .nota-chica { margin: 12px 0 0; color: var(--gris); font-size: 12px; }
     .btn[hidden] { display: none; }
-    #bajar-faltantes { margin-bottom: 14px; }
+    #caja-faltantes { display: inline-block; margin-bottom: 14px; }
+    #caja-faltantes[hidden] { display: none; }
     #msg-faltantes { margin: 0 0 14px; }
     .btn:disabled { opacity: .6; cursor: default; filter: none; }
 
@@ -545,7 +554,7 @@
 
       <div id="resultado" hidden>
         <p class="resumen" id="resumen"></p>
-        <button class="btn btn-desc" id="bajar-faltantes" type="button" hidden><span class="txt">Descargar faltantes</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </button>
+                <span class="cl" id="caja-faltantes" hidden><button class="btn btn-desc" id="bajar-faltantes" type="button"><span class="txt">Descargar faltantes</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </button><span class="tip corto" id="peso-faltantes">Solo los que te faltan</span></span>
         <p class="nota-chica" id="msg-faltantes" hidden></p>
         <ul class="lista-mods" id="lista-mods"></ul>
         <p class="nota-chica">Si un mod sale con la cruz pero tenés otra versión, bajá el zip de nuevo y reemplazalo.</p>
@@ -626,27 +635,28 @@
 
     // ---- fecha y cantidad de mods del zip (vienen de mods-lista.js) ----
     const infoZip = document.getElementById('info-zip');
-  // tuve que cambiar el método anterior porque no funcionaba por como github gestiona las pagiasn
-  // si no funciona asi, elimino todo esot
-  // peso del zip paRA cartelito del boton. github pages a veces no manda el content-length en el HEAD,
-  // asi q si no esta pido solo el primer byte y saco el total del content-range
+    
+    function formatoPeso(bytes) {
+      if (bytes < 1048576) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      return (bytes / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    }
     function pesoZip() {
-    return fetch('mods.zip', { method: 'HEAD' }).then(r => {
-    const n = parseInt(r.headers.get('content-length'), 10);
-    if (r.ok && n) return n;
-    const ctrl = new AbortController();
-    return fetch('mods.zip', { headers: { Range: 'bytes=0-0' }, signal: ctrl.signal }).then(r2 => {
-      const m = (r2.headers.get('content-range') || '').match(/\/(\d+)$/);
-      const total = m ? parseInt(m[1], 10) : parseInt(r2.headers.get('content-length'), 10);
-      ctrl.abort(); // si el server ignoro el range no quiero bajar todo
-      return total;
-    });
-  });
-}
-pesoZip().then(bytes => {
-  if (!bytes) return;
-  document.getElementById('peso-zip').textContent = 'Peso: ' + (bytes / 1048576).toFixed(1).replace('.', ',') + ' MB';
-}).catch(() => {}); // si falla queda el texto de antes
+      return fetch('mods.zip', { method: 'HEAD' }).then(r => {
+        const n = parseInt(r.headers.get('content-length'), 10);
+        if (r.ok && n) return n;
+        const ctrl = new AbortController();
+        return fetch('mods.zip', { headers: { Range: 'bytes=0-0' }, signal: ctrl.signal }).then(r2 => {
+          const m = (r2.headers.get('content-range') || '').match(/\/(\d+)$/);
+          const total = m ? parseInt(m[1], 10) : parseInt(r2.headers.get('content-length'), 10);
+          ctrl.abort(); // si el server ignoro el range no quiero bajar todo
+          return total;
+        });
+      });
+    }
+    pesoZip().then(bytes => {
+      if (!bytes) return;
+      document.getElementById('peso-zip').textContent = 'Peso: ' + formatoPeso(bytes);
+    }).catch(() => {}); // si falla queda el texto de antessi falla queda el texto de antes
     if (typeof MODS_FECHA !== 'undefined') {
       const [anio, mes, dia] = MODS_FECHA.split('-'); // ej "2026-12-21"
       infoZip.textContent = MODS_ZIP.length + ' mods · actualizado el ' + dia + '/' + mes + '/' + anio;
@@ -706,7 +716,7 @@ pesoZip().then(bytes => {
       listaMods.innerHTML = '';
       cajaResultado.hidden = false;
       resumen.className = 'resumen';
-      btnFaltantes.hidden = true;
+      cajaFaltantes.hidden = true;
       msgFaltantes.hidden = true;
 
       if (jars.length === 0) {
@@ -726,7 +736,8 @@ pesoZip().then(bytes => {
       estan.forEach(mod => agregarItem(mod, true));
       faltantesActuales = faltan;
       btnFaltantes.querySelector('.txt').textContent = 'Descargar faltantes (' + faltan.length + ')';
-      btnFaltantes.hidden = faltan.length === 0;
+      cajaFaltantes.hidden = faltan.length === 0;
+      if (faltan.length) pesoFaltantes(faltan);
 
       if (faltan.length === 0) {
         resumen.textContent = 'Tenés todos los mods (' + estan.length + ' de ' + MODS_ZIP.length + ')';
@@ -760,8 +771,56 @@ pesoZip().then(bytes => {
     // saca los .jar q faltan del mods.zip y arma un zip nuevo aca mismo en el navegador
     // usa la libreria jszip, se carga de internet recien cuando se aprieta el boton (asi no pesa al abrir la pagina)
     const btnFaltantes = document.getElementById('bajar-faltantes');
+    const cajaFaltantes = document.getElementById('caja-faltantes');
+    const tipFaltantes = document.getElementById('peso-faltantes');
     const msgFaltantes = document.getElementById('msg-faltantes');
     let faltantesActuales = [];
+
+    // pesos de cada jar. el indice del zip (nombres + tamaños) esta al final del archvo,
+    // asi q pido solo la cola con Range y lo leo a mano, sin bajar le zip entero
+    let pesosCache = null;
+    function leerPesos() {
+      if (pesosCache) return pesosCache;
+      const ctrl = new AbortController();
+      pesosCache = fetch('mods.zip', { headers: { Range: 'bytes=-204800' }, signal: ctrl.signal }).then(r => {
+        if (r.status !== 206) { ctrl.abort(); throw new Error('el server no banca range'); }
+        return r.arrayBuffer();
+      }).then(buf => {
+        const v = new DataView(buf);
+        let fin = -1; // donde empieza el "end of central directory"
+        for (let i = buf.byteLength - 22; i >= 0; i--) {
+          if (v.getUint32(i, true) === 0x06054b50) { fin = i; break; }
+        }
+        if (fin < 0) throw new Error('no encontre el indice');
+        const cantidad = v.getUint16(fin + 10, true);
+        let pos = fin - v.getUint32(fin + 12, true);
+        if (pos < 0 || v.getUint32(pos, true) !== 0x02014b50) throw new Error('el indice no entra');
+
+        const pesos = new Map();
+        for (let n = 0; n < cantidad; n++) {
+          if (v.getUint32(pos, true) !== 0x02014b50) break;
+          const tam = v.getUint32(pos + 24, true);
+          const largoNombre = v.getUint16(pos + 28, true);
+          const largoExtra = v.getUint16(pos + 30, true);
+          const largoCom = v.getUint16(pos + 32, true);
+          const ruta = new TextDecoder().decode(new Uint8Array(buf, pos + 46, largoNombre));
+          pesos.set(ruta.split('/').pop(), tam);
+          pos += 46 + largoNombre + largoExtra + largoCom;
+        }
+        return pesos;
+      });
+      return pesosCache;
+    }
+
+    function pesoFaltantes(lista) {
+      tipFaltantes.textContent = 'Calculando peso...';
+      leerPesos().then(pesos => {
+        let total = 0;
+        lista.forEach(n => { total += pesos.get(n) || 0; });
+        if (!total) throw new Error('no hay pesos');
+        tipFaltantes.textContent = 'Peso: ' + formatoPeso(total);
+      }).catch(() => { tipFaltantes.textContent = 'Solo los que te faltan'; });
+    }
 
     function cargarJSZip() {
       if (window.JSZip) return Promise.resolve();
