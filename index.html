@@ -626,12 +626,27 @@
 
     // ---- fecha y cantidad de mods del zip (vienen de mods-lista.js) ----
     const infoZip = document.getElementById('info-zip');
-    // peso del zip pal cartelito del boton, lo saco del header
-    fetch('mods.zip', { method: 'HEAD' }).then(r => {
-    const bytes = parseInt(r.headers.get('content-length'), 10);
-    if (!r.ok || !bytes) return;
-    document.getElementById('peso-zip').textContent = 'Peso: ' + (bytes / 1048576).toFixed(1).replace('.', ',') + ' MB';
-  }).catch(() => {}); // si falla queda el texto de antes
+  // tuve que cambiar el método anterior porque no funcionaba por como github gestiona las pagiasn
+  // si no funciona asi, elimino todo esot
+  // peso del zip paRA cartelito del boton. github pages a veces no manda el content-length en el HEAD,
+  // asi q si no esta pido solo el primer byte y saco el total del content-range
+    function pesoZip() {
+    return fetch('mods.zip', { method: 'HEAD' }).then(r => {
+    const n = parseInt(r.headers.get('content-length'), 10);
+    if (r.ok && n) return n;
+    const ctrl = new AbortController();
+    return fetch('mods.zip', { headers: { Range: 'bytes=0-0' }, signal: ctrl.signal }).then(r2 => {
+      const m = (r2.headers.get('content-range') || '').match(/\/(\d+)$/);
+      const total = m ? parseInt(m[1], 10) : parseInt(r2.headers.get('content-length'), 10);
+      ctrl.abort(); // si el server ignoro el range no quiero bajar todo
+      return total;
+    });
+  });
+}
+pesoZip().then(bytes => {
+  if (!bytes) return;
+  document.getElementById('peso-zip').textContent = 'Peso: ' + (bytes / 1048576).toFixed(1).replace('.', ',') + ' MB';
+}).catch(() => {}); // si falla queda el texto de antes
     if (typeof MODS_FECHA !== 'undefined') {
       const [anio, mes, dia] = MODS_FECHA.split('-'); // ej "2026-12-21"
       infoZip.textContent = MODS_ZIP.length + ' mods · actualizado el ' + dia + '/' + mes + '/' + anio;
