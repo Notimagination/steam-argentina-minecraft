@@ -5,34 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Steam Argentina — Cómo entrar a Cobbleverse</title>
   <link rel="icon" href="assets/STEAM.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* colores. si algo queda muy fuerte se baja aca */
     :root {
-      --bg: #0e1620;
-      --card: #16212e;
-      --borde: #263648;
-      --texto: #eef3f8;
-      --gris: #8fa1b5;
+      --borde: rgba(255, 255, 255, .12);
+      --vidrio: rgba(12, 18, 30, .55);
+      --texto: #f4f7fb;
+      --gris: #a9b7ca;
       --celeste: #74acdf;
       --verde: #6ee0a8;
-      --sol: #f6b40e; /* el amarillo del sol de la bandera */
+      --sol: #f6b40e;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background: #03050a;
       color: var(--texto);
-      font-family: "Rubik", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
       line-height: 1.5;
     }
 
     a { color: inherit; text-decoration: none; }
+
+    /* el fondo que se mueve. si no hay webgl queda el degradado */
+    #fondo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: -1;
+      background: radial-gradient(ellipse at 50% 100%, #12243f, #03050a 70%);
+    }
 
     .wrap {
       max-width: 1000px;
@@ -41,107 +48,120 @@
       overflow-x: clip; /* los carteles ocultos se asomaban por el costado en el celu */
     }
 
-    /* header */
-    .top {
+    h2 { font-size: 32px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 6px; }
+
+    /* arriba solo el boton de github, al medio */
+    .top { position: absolute; top: 18px; left: 0; right: 0; display: flex; justify-content: center; z-index: 5; }
+    .gh {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--borde);
-    }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; }
-    .logo img { width: 34px; height: 34px; border-radius: 6px; }
-    .guia { color: var(--gris); font-size: 14px; }
-    .guia:hover { color: var(--texto); text-decoration: underline; }
-
-    /* boton github */
-    .top-links { display: flex; align-items: center; gap: 18px; }
-    .gh { display: block; color: var(--gris); }
-    .gh:hover { color: var(--texto); }
-    .gh svg { display: block; width: 20px; height: 20px; }
-
-    /* el banner va de fondo, con la capa oscura xq sino no se leia el texot */
-    .hero {
-      margin-top: 30px;
-      padding: 80px 44px;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
       border: 1px solid var(--borde);
-      border-radius: 10px;
-      background:
-        linear-gradient(90deg, rgba(14, 22, 32, .92) 25%, rgba(14, 22, 32, .45)),
-        url("assets/BANNER_STEAM_ARGENTINA.webp") center / cover;
+      background: var(--vidrio);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: transform .3s, box-shadow .3s;
     }
-    h1 {
-      font-size: 52px;
-      line-height: 1.1;
-      margin: 0 0 16px;
-    }
-    /* h1 span { color: #8ec0ee; }   <- el color viejo, x si lo quiero volver a poner */
-    h1 span { color: var(--celeste); }
-    .hero p { max-width: 500px; margin: 0; color: #b5c4d4; font-size: 16px; }
-    .datos { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 26px; font-size: 14px; color: var(--gris); }
-    .datos b { color: var(--texto); font-weight: 500; }
+    .gh svg { width: 22px; height: 22px; }
 
-    section { margin-top: 60px; }
-    h2 { font-size: 26px; margin: 0 0 6px; }
-    .sub { color: var(--gris); margin: 0 0 22px; font-size: 15px; }
+    /* portada: ocupa toda la pantalla */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 16px;
+    }
+    .logo-hero { width: clamp(84px, 11vw, 128px); height: auto; margin-bottom: 36px; border-radius: 16px; box-shadow: 0 0 50px rgba(116, 172, 223, .45); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(3.4rem, 11vw, 9rem);
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.05em;
+      text-transform: uppercase;
+      filter: drop-shadow(0 0 40px rgba(255, 255, 255, .35)) drop-shadow(0 0 80px rgba(116, 172, 223, .35));
+      animation: resplandor 3s ease-in-out infinite alternate;
+    }
+    @keyframes resplandor {
+      to { filter: drop-shadow(0 0 60px rgba(255, 255, 255, .5)) drop-shadow(0 0 110px rgba(246, 180, 14, .3)); }
+    }
+    .bajada {
+      margin: 0;
+      font-size: clamp(.85rem, 2vw, 1.2rem);
+      font-weight: 300;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      text-shadow: 0 0 30px rgba(255, 255, 255, .5);
+    }
+
+    section { margin-top: 70px; scroll-margin-top: 20px; }
+    main > section:first-of-type { margin-top: 0; }
+    .sub { color: var(--gris); margin: 0 0 24px; font-size: 15px; }
 
     /* 4 launchers en fila, en el celu pasan a 2 */
-    .launchers {
-      display: grid;
-     grid-template-columns: repeat(4, 1fr) 120px;
-      gap: 14px;
-    }
-    .launcher {
+    .launchers { display: grid; grid-template-columns: repeat(4, 1fr) 130px; gap: 14px; }
+    .launcher, .guia-btn {
       position: relative;
-      background: var(--card);
-      border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 30px 10px 20px;
-      text-align: center;
-      transition: border-color .15s;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle 140px at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, .12), transparent),
+        var(--vidrio);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transition: transform .3s, box-shadow .3s;
     }
-    .launcher:hover { border-color: var(--celeste); }
-    .launcher img { display: block; width: 72px; height: 72px; object-fit: contain; margin: 0 auto 14px; }
-    .launcher b { display: block; font-size: 16px; font-weight: 600; }
+    .launcher { padding: 40px 10px 22px; text-align: center; }
+    .launcher img { display: block; width: 72px; height: 72px; object-fit: contain; margin: 0 auto 14px; transition: transform .3s; }
+    .launcher:hover img { transform: scale(1.1); }
+    .launcher b { display: block; font-size: 17px; font-weight: 700; }
     .launcher small { color: var(--gris); font-size: 13px; }
-    /* efecto eco, solo css. las letras son blancas y salen 2 copias (amarilla y celeste) q se agrandan y se desvanecen */
-    .fx-echo {
-      position: relative;
-      font: 600 32px/1.1 "JetBrains Mono", monospace;
-      letter-spacing: .12em;
-      color: var(--ink, currentColor);
-    }
-    .fx-echo::before, .fx-echo::after {
-      content: attr(data-text);
-      position: absolute;
-      inset: 0;
-      animation: fx-echo 2s ease-out infinite;
-    }
-    .fx-echo::before { color: var(--ink-2, #FF4FD8); }
-    .fx-echo::after  { color: var(--ink-3, #4FF8FF); animation-delay: 1s; }
-    @keyframes fx-echo {
-      0%   { opacity: .8; transform: scale(1);   filter: blur(0); }
-      100% { opacity: 0;  transform: scale(1.9); filter: blur(3px); }
-    }
 
+    /* colores del efecto, se pueden cambiar aca */
+    :root { --ink: currentColor; --ink-2: #FF4FD8; --ink-3: #4FF8FF; }
+
+    /* efecto Luma-Mesh, solo css */
+    .fx-mesh {
+      font: 600 38px/1.05 "JetBrains Mono", monospace;
+      letter-spacing: .08em;
+      color: transparent;
+      background:
+        radial-gradient(circle at 18% 28%, var(--ink-2) 0 12%, transparent 28%),
+        radial-gradient(circle at 78% 24%, var(--ink-3) 0 14%, transparent 30%),
+        radial-gradient(circle at 44% 82%, #ffffff 0 10%, transparent 24%),
+        linear-gradient(110deg, var(--ink-2), var(--ink-3));
+      background-size: 180% 180%, 170% 170%, 160% 160%, 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 18px color-mix(in srgb, var(--ink-3) 28%, transparent));
+      animation: fx-mesh 4.8s ease-in-out infinite alternate;
+    }
+    @keyframes fx-mesh {
+      0%   { background-position: 0% 20%, 100% 10%, 35% 100%, 100% 0; }
+      100% { background-position: 100% 80%, 0% 60%, 70% 0%, -100% 0; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .fx-echo::before, .fx-echo::after { display: none; }
+      .fx-mesh { animation: none; }
     }
 
+    /* mas chico q el original pa q entre en el cuadro del launcher */
     .launcher .fav {
-      --ink: #fff;
-      --ink-2: var(--sol);
-      --ink-3: var(--celeste);
       position: absolute;
-      top: 12px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      font: 600 12px/1.1 "Rubik", Arial, sans-serif;
-      letter-spacing: .1em;
+      font-size: 13px;
       white-space: nowrap;
+      text-shadow: none; /* si no, la sombra tapa los colores */
     }
 
-        /* boton de la guia de configuracion, al lado de los launchers pero afuera */
+    /* boton de la guia de configuracion */
     .guia-btn {
       display: flex;
       flex-direction: column;
@@ -149,85 +169,74 @@
       justify-content: center;
       gap: 10px;
       padding: 14px 10px;
-      border: 1px dashed #3f5169;
-      border-radius: 8px;
       color: var(--celeste);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 600;
       text-align: center;
       line-height: 1.3;
-      transition: border-color .15s;
     }
-    .guia-btn:hover { border-color: var(--celeste); }
-    .guia-btn svg { width: 26px; height: 26px; }
+    .guia-btn svg { width: 28px; height: 28px; }
 
     /* pasos */
-    .pasos { display: flex; flex-direction: column; gap: 12px; }
+    .pasos { display: flex; flex-direction: column; gap: 14px; }
     .paso {
       display: grid;
       grid-template-columns: 50px 1fr auto;
       gap: 16px;
       align-items: center;
-      background: var(--card);
+      background: var(--vidrio);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--borde);
-      border-radius: 8px;
-      padding: 20px 22px;
+      border-radius: 24px;
+      padding: 22px 24px;
     }
-    .num { font-size: 28px; font-weight: 700; color: var(--celeste); }
-    .paso h3 { font-size: 17px; font-weight: 500; margin: 0 0 4px; }
+    .num { font-size: 30px; font-weight: 900; letter-spacing: -.04em; color: var(--celeste); }
+    .paso h3 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
     .paso p { margin: 0; color: var(--gris); font-size: 14px; }
-    .paso p b { color: var(--texto); font-weight: 500; }
+    .paso p b { color: var(--texto); }
 
+    /* botones: el texto sube y aparece el icono */
     .btn {
-      display: inline-block;
-      background: var(--celeste);
-      color: #0b1c2e;
-      font: 500 14px "Rubik", Arial, sans-serif;
-      padding: 10px 16px;
-      border: 0;
-      border-radius: 6px;
-      cursor: pointer;
+      display: inline-grid;
+      min-height: 52px;
+      min-width: 150px;
+      padding: 0 30px;
+      border-radius: 20px;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: .5px;
       white-space: nowrap;
     }
-      .btn:hover { filter: brightness(1.12); }
-      .btn.sec { background: none; color: var(--texto); border: 1px solid #3f5169; border-radius: 20px; height: 40px; padding: 0 20px; }
-      .btn.sec:hover { filter: none; border-color: var(--celeste); }
-      #elegir-carpeta { border-radius: 20px; height: 40px; padding: 0 20px; }
-        /* boton descargar: el texto sube y aparece el icono (sacado de un ejemplo q vi) */
-      .btn-desc {
-      display: inline-grid;
-      height: 40px;
-      min-width: 130px;
-      padding: 0 22px;
-      border-radius: 20px;
-      overflow: hidden;
-      transition: background .3s;
-    }
-      .btn-desc .txt, .btn-desc .ico {
+    .btn .txt, .btn .ico {
       grid-area: 1 / 1;
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform .4s;
+      transition: transform .4s, opacity .4s;
     }
-    .btn-desc .ico { transform: translateY(100%); }
-    .btn-desc .ico svg { width: 22px; height: 22px; }
-    .btn-desc:hover { filter: none; background: var(--sol); }
-    .btn-desc:hover .txt { transform: translateY(-100%); }
-    .btn-desc:hover .ico { transform: translateY(0); }
-    .btn-desc:disabled:hover { background: var(--celeste); }
-    .btn-desc:disabled:hover .txt { transform: none; }
-    .btn-desc:disabled:hover .ico { transform: translateY(100%); }
+    .btn .ico { transform: translateY(52px); opacity: 0; }
+    .btn .ico svg { width: 22px; height: 22px; }
+    .btn:hover .txt, .btn:focus-visible .txt { transform: translateY(-52px); opacity: 0; }
+    .btn:hover .ico, .btn:focus-visible .ico { transform: none; opacity: 1; }
+    .btn:disabled { opacity: .6; cursor: default; }
+    .btn:disabled .txt { transform: none; opacity: 1; }
+    .btn:disabled .ico { transform: translateY(52px); opacity: 0; }
+    .btn[hidden] { display: none; }
     .acciones { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 
     /* comprobador de mods (la ventanita) */
     dialog {
       width: min(520px, calc(100% - 32px));
       padding: 0;
-      background: var(--card);
+      background: #101827;
       color: var(--texto);
       border: 1px solid var(--borde);
-      border-radius: 12px;
+      border-radius: 24px;
     }
     dialog::backdrop { background: rgba(0, 0, 0, .65); }
     .dlg-in { position: relative; padding: 26px 24px 24px; }
@@ -256,7 +265,7 @@
     .lista-mods .si svg { color: var(--verde); }
     .lista-mods .no svg { color: #ff8080; }
     .lista-mods .nombre { font-family: Consolas, "Courier New", monospace; word-break: break-all; }
-    .lista-mods .otra { display: block; color: var(--gris); font-family: "Rubik", Arial, sans-serif; margin-top: 2px; }
+    .lista-mods .otra { display: block; color: var(--gris); font-family: sans-serif; margin-top: 2px; }
     .nota-chica { margin: 12px 0 0; color: var(--gris); font-size: 12px; }
     .btn[hidden] { display: none; }
     #caja-faltantes { display: inline-block; margin-bottom: 14px; }
@@ -267,17 +276,17 @@
         /* paso 03: el cuadro y el boton del changelog afuera, al lado */
     .fila-paso { display: flex; align-items: center; gap: 10px; }
     .fila-paso .paso { flex: 1; min-width: 0; }
-    .pasos > .paso { margin-right: 50px; }
+    .pasos > .paso { margin-right: 56px; }
     .cl { position: relative; }
     .cl-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
-      background: none;
+      width: 46px;
+      height: 46px;
+      background: var(--vidrio);
       border: 1px solid var(--borde);
-      border-radius: 8px;
+      border-radius: 50%;
       color: var(--gris);
       cursor: pointer;
     }
@@ -320,7 +329,7 @@
       border: 1px solid #35475c;
       border-radius: 12px;
       padding: 10px 14px;
-      font: 400 13px/1.45 "Rubik", Arial, sans-serif;
+      font: 400 13px/1.45 sans-serif;
       color: var(--texto);
       text-align: left;
       white-space: normal;
@@ -357,17 +366,7 @@
 
     .tag { border: 1px solid var(--borde); border-radius: 6px; padding: 6px 12px; font-size: 13px; color: var(--gris); }
 
-    .ip {
-      font: 14px Consolas, "Courier New", monospace;
-      color: var(--verde);
-      background: #0f1c1a;
-      border: 1px solid #214a38;
-      border-radius: 6px;
-      padding: 10px 14px;
-      cursor: pointer;
-      text-align: left;
-    }
-    .ip:hover { border-color: var(--verde); }
+    .ip { font-family: Consolas, "Courier New", monospace; color: var(--verde); letter-spacing: 0; }
 
     .toast {
       position: fixed;
@@ -377,7 +376,7 @@
       background: #1e2b3b;
       border: 1px solid #35475c;
       padding: 10px 16px;
-      border-radius: 6px;
+      border-radius: 40px;
       font-size: 14px;
       opacity: 0;
       pointer-events: none;
@@ -387,54 +386,91 @@
 
     /* celu. TODO: probar en uno de verdad, solo lo vi con el f12 */
     @media (max-width: 700px) {
-      h1 { font-size: 36px; }
-      .hero {
-        padding: 48px 22px;
-        background:
-          linear-gradient(rgba(14, 22, 32, .8), rgba(14, 22, 32, .8)),
-          url("assets/BANNER_STEAM_ARGENTINA.webp") center / cover;
-      }
       .launchers { grid-template-columns: repeat(2, 1fr); }
-      .guia-btn { grid-column: 1 / -1; flex-direction: row; padding: 14px; }
-      .paso { grid-template-columns: 36px 1fr; gap: 12px; padding: 16px; }
-      .paso .btn, .paso .ip, .paso .tag, .paso .acciones { grid-column: 2; justify-self: start; }
+      .guia-btn { grid-column: 1 / -1; flex-direction: row; padding: 16px; }
+      .paso { grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; }
+      .paso > .btn, .paso .tag, .paso .acciones { grid-column: 2; justify-self: start; }
       .acciones { justify-content: flex-start; }
+      .paso > .btn.ip { grid-column: 1 / -1; justify-self: stretch; padding: 0 12px; font-size: 13px; }
+      .fila-paso { gap: 8px; }
       .dlg-in { padding: 24px 18px 20px; }
       .num { font-size: 22px; }
-      .guia { font-size: 13px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1 { animation: none; }
+      .btn::after { display: none; }
+    }
+
+    /* botones de vidrio (estilo de Uiverse, by 3HugaDa3). van al final pa q pisen a los de arriba */
+    :is(.btn, .launcher, .guia-btn, .gh, .cl-btn) {
+      border: none;
+      background: rgba(255, 255, 255, .1);
+      -webkit-backdrop-filter: blur(15px);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .1), inset 0 0 0 1px rgba(255, 255, 255, .15);
+      overflow: hidden;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+      transition: all .4s cubic-bezier(.4, 0, .2, 1);
+    }
+    .btn, .gh, .cl-btn { position: relative; }
+    :is(.btn, .launcher, .guia-btn, .gh, .cl-btn)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3), transparent);
+      transition: .6s;
+      pointer-events: none;
+    }
+    :is(.btn, .launcher, .guia-btn, .gh, .cl-btn)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, .1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity .4s ease;
+      pointer-events: none;
+    }
+    :is(.btn, .launcher, .guia-btn, .gh, .cl-btn):hover {
+      transform: translateY(-3px) scale(1.02);
+      background: rgba(255, 255, 255, .15);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, .15), inset 0 0 0 1px rgba(255, 255, 255, .2);
+      letter-spacing: 1.5px;
+    }
+    :is(.btn, .launcher, .guia-btn, .gh, .cl-btn):hover::before { left: 100%; }
+    :is(.btn, .launcher, .guia-btn, .gh, .cl-btn):hover::after { opacity: 1; }
+    :is(.btn, .launcher, .guia-btn, .gh, .cl-btn):active {
+      transform: translateY(1px) scale(.98);
+      background: rgba(255, 255, 255, .2);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, .1), inset 0 0 0 1px rgba(255, 255, 255, .15);
+    }
+    .btn:disabled, .btn:disabled:hover { transform: none; letter-spacing: .5px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <canvas id="fondo"></canvas>
 
-    <!-- arriba, logo y link a la guia -->
-    <header class="top">
-      <a class="logo" href="#">
-        <img src="assets/STEAM.webp" alt="Steam">
-        Steam Argentina
+  <!-- arriba solo github -->
+  <header class="top">
+    <span class="cl">
+      <a class="gh" href="https://github.com/Notimagination/steam-argentina-minecraft/tree/main" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
-      <div class="top-links">
-  <a class="guia" href="#instalacion">Guía de instalación ↓</a>
-         <span class="cl">
-        <a class="gh" href="https://github.com/Notimagination/steam-argentina-minecraft/tree/main" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
-        <span class="tip corto abajo" role="tooltip">GitHub</span>
-        </span>
-</div>
-    </header>
+      <span class="tip corto abajo" role="tooltip">GitHub</span>
+    </span>
+  </header>
 
+  <div class="wrap">
     <main>
-      <!-- portada. el banner esta en el css -->
+      <!-- portada -->
       <div class="hero">
-        <h1>Server de Minecraft<br><span>para los gordos</span></h1>
-        <p>Acá dejamos a mano lo que hace falta para instalar Cobbleverse y entrar. Si algo no te sale, preguntá en Discord y lo vemos.</p>
-        <div class="datos">
-          <span>Servidor <b>Cobbleverse</b></span>
-          <span>Modpack <b>1.8.0</b></span>
-          <span>Comunidad <b>Steam Argentina</b></span>
-        </div>
+        <img class="logo-hero" src="assets/STEAM.webp" alt="Logo de Steam Argentina">
+        <h1>Steam<br>Argentina</h1>
+        <p class="bajada">Servidor de Cobblemon</p>
       </div>
 
       <!-- launchers, los ultimos 2 son los q recomiendo yo -->
@@ -454,13 +490,13 @@
             <small>Launcher popular</small>
           </a>
           <a class="launcher" href="https://xmcl.app/" target="_blank" rel="noopener">
-            <span class="fav fx-echo" data-text="Recomendado">Recomendado</span>
+            <div class="fav fx-mesh">Recomendado</div>
             <img src="assets/XMLC.webp" alt="XMCL">
             <b>XMCL</b>
             <small>Recomendado por mí</small>
           </a>
           <a class="launcher" href="https://skmedix.pl/" target="_blank" rel="noopener">
-            <span class="fav fx-echo" data-text="Recomendado">Recomendado</span>
+            <div class="fav fx-mesh">Recomendado</div>
             <img src="assets/SKLAUNCHER.webp" alt="SKLauncher">
             <b>SKLauncher</b>
             <small>Recomendado por mí</small>
@@ -489,7 +525,7 @@
               </h3>
               <p>Entrá a la página del modpack y descargá específicamente la versión 1.8.0.</p>
             </div>
-           <a class="btn btn-desc" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon/files/9743316" target="_blank" rel="noopener"><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> </a>
+           <a class="btn" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon/files/9743316" target="_blank" rel="noopener"><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span> </a>
           </div>
 
           <div class="fila-paso">
@@ -506,8 +542,8 @@
               <p class="chico" id="info-zip" hidden></p>
             </div>
             <div class="acciones">
-              <button class="btn sec" id="abrir-verificar" type="button">Verificar mis mods</button>
-              <span class="cl"><a class="btn btn-desc" href="mods.zip" download><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </a><span class="tip corto" id="peso-zip">mods.zip</span></span>
+              <button class="btn" id="abrir-verificar" type="button"><span class="txt">Verificar mis mods</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span></button>
+              <span class="cl"><a class="btn" href="mods.zip" download><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </a><span class="tip corto" id="peso-zip">mods.zip</span></span>
             </div>
           </div>
           <!-- boton del changelog-->
@@ -534,7 +570,7 @@
               <p>Agregá esta dirección en Minecraft: Multijugador → Añadir servidor.</p>
               <p class="chico" id="estado" hidden><span class="punto" id="punto"></span><span id="estado-txt"></span></p>
             </div>
-            <button class="ip" id="copy-ip" type="button">stalling-riley.tun.ply.gg ⧉</button>
+            <button class="btn ip" id="copy-ip" type="button"><span class="txt">stalling-riley.tun.ply.gg</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></span></button>
           </div>
         </div>
       </section>
@@ -549,12 +585,12 @@
       <button class="dlg-cerrar" id="cerrar-verificar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
       <h3>Verificar mis mods</h3>
       <p class="dlg-txt">Elegí tu carpeta <b>mods</b> y te muestro cuáles de la lista ya tenés. Solo se leen los nombres de los archivos, no se sube nada.</p>
-      <button class="btn" id="elegir-carpeta" type="button">Elegir carpeta</button>
+      <button class="btn" id="elegir-carpeta" type="button"><span class="txt">Elegir carpeta</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span></button>
       <input type="file" id="input-carpeta" webkitdirectory multiple hidden>
 
       <div id="resultado" hidden>
         <p class="resumen" id="resumen"></p>
-                <span class="cl" id="caja-faltantes" hidden><button class="btn btn-desc" id="bajar-faltantes" type="button"><span class="txt">Descargar faltantes</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </button><span class="tip corto" id="peso-faltantes">Solo los que te faltan</span></span>
+                <span class="cl" id="caja-faltantes" hidden><button class="btn" id="bajar-faltantes" type="button"><span class="txt">Descargar faltantes</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </button><span class="tip corto" id="peso-faltantes">Solo los que te faltan</span></span>
         <p class="nota-chica" id="msg-faltantes" hidden></p>
         <ul class="lista-mods" id="lista-mods"></ul>
         <p class="nota-chica">Si un mod sale con la cruz pero tenés otra versión, bajá el zip de nuevo y reemplazalo.</p>
@@ -576,6 +612,7 @@
   </dialog>
 
   <!-- lista de los mods del zip, la arma actualizar-lista.bat -->
+  <script src="fondo.js"></script>
   <script src="mods-lista.js"></script>
   <script>
     // copia la ip sin tener q seleccionarla. si el navegador no deja (pasa si abris el archivo suelto) muestra la ip en el cartel pa q la copien a mano
