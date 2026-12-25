@@ -104,16 +104,41 @@
     .launcher img { display: block; width: 72px; height: 72px; object-fit: contain; margin: 0 auto 14px; }
     .launcher b { display: block; font-size: 16px; font-weight: 600; }
     .launcher small { color: var(--gris); font-size: 13px; }
-    .fav {
+    /* efecto eco, solo css. las letras son blancas y salen 2 copias (amarilla y celeste) q se agrandan y se desvanecen */
+    .fx-echo {
+      position: relative;
+      font: 600 32px/1.1 "JetBrains Mono", monospace;
+      letter-spacing: .12em;
+      color: var(--ink, currentColor);
+    }
+    .fx-echo::before, .fx-echo::after {
+      content: attr(data-text);
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--sol);
-      color: #3a2800;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 4px;
+      inset: 0;
+      animation: fx-echo 2s ease-out infinite;
+    }
+    .fx-echo::before { color: var(--ink-2, #FF4FD8); }
+    .fx-echo::after  { color: var(--ink-3, #4FF8FF); animation-delay: 1s; }
+    @keyframes fx-echo {
+      0%   { opacity: .8; transform: scale(1);   filter: blur(0); }
+      100% { opacity: 0;  transform: scale(1.9); filter: blur(3px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fx-echo::before, .fx-echo::after { display: none; }
+    }
+
+    .launcher .fav {
+      --ink: #fff;
+      --ink-2: var(--sol);
+      --ink-3: var(--celeste);
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font: 600 12px/1.1 "Rubik", Arial, sans-serif;
+      letter-spacing: .1em;
+      white-space: nowrap;
     }
 
         /* boton de la guia de configuracion, al lado de los launchers pero afuera */
