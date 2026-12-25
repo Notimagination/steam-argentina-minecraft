@@ -88,7 +88,7 @@
     /* 4 launchers en fila, en el celu pasan a 2 */
     .launchers {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+     grid-template-columns: repeat(4, 1fr) 120px;
       gap: 14px;
     }
     .launcher {
@@ -115,6 +115,26 @@
       padding: 2px 7px;
       border-radius: 4px;
     }
+
+        /* boton de la guia de configuracion, al lado de los launchers pero afuera */
+    .guia-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 10px;
+      border: 1px dashed #3f5169;
+      border-radius: 8px;
+      color: var(--celeste);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.3;
+      transition: border-color .15s;
+    }
+    .guia-btn:hover { border-color: var(--celeste); }
+    .guia-btn svg { width: 26px; height: 26px; }
 
     /* pasos */
     .pasos { display: flex; flex-direction: column; gap: 12px; }
@@ -315,6 +335,7 @@
           url("assets/BANNER_STEAM_ARGENTINA.webp") center / cover;
       }
       .launchers { grid-template-columns: repeat(2, 1fr); }
+      .guia-btn { grid-column: 1 / -1; flex-direction: row; padding: 14px; }
       .paso { grid-template-columns: 36px 1fr; gap: 12px; padding: 16px; }
       .paso .btn, .paso .ip, .paso .tag, .paso .acciones { grid-column: 2; justify-self: start; }
       .acciones { justify-content: flex-start; }
@@ -367,6 +388,11 @@
             <img src="assets/MODRITH.webp" alt="Modrinth">
             <b>Modrinth</b>
             <small>Launcher popular</small>
+          </a>
+           <!-- boton de la guia, los pongo fura de los curdros -->
+          <a class="guia-btn" href="guia.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4.5 8 4.5 12 7c4-2.5 7.5-2.5 10-1.5v13c-2.5-1-6-1-10 1.5-4-2.5-7.5-2.5-10-1.5z"/><line x1="12" y1="7" x2="12" y2="20"/></svg>
+            Guía de configuración
           </a>
           <a class="launcher" href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">
             <img src="assets/CURSEFORGE.webp" alt="CurseForge">
