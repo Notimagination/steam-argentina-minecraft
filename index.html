@@ -189,9 +189,34 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .btn:hover { filter: brightness(1.12); }
-    .btn.sec { background: none; color: var(--texto); border: 1px solid #3f5169; }
-    .btn.sec:hover { filter: none; border-color: var(--celeste); }
+      .btn:hover { filter: brightness(1.12); }
+      .btn.sec { background: none; color: var(--texto); border: 1px solid #3f5169; border-radius: 20px; height: 40px; padding: 0 20px; }
+      .btn.sec:hover { filter: none; border-color: var(--celeste); }
+        /* boton descargar: el texto sube y aparece el icono (sacado de un ejemplo q vi) */
+      .btn-desc {
+      display: inline-grid;
+      height: 40px;
+      min-width: 130px;
+      padding: 0 22px;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: background .3s;
+    }
+      .btn-desc .txt, .btn-desc .ico {
+      grid-area: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .4s;
+    }
+    .btn-desc .ico { transform: translateY(100%); }
+    .btn-desc .ico svg { width: 22px; height: 22px; }
+    .btn-desc:hover { filter: none; background: var(--sol); }
+    .btn-desc:hover .txt { transform: translateY(-100%); }
+    .btn-desc:hover .ico { transform: translateY(0); }
+    .btn-desc:disabled:hover { background: var(--celeste); }
+    .btn-desc:disabled:hover .txt { transform: none; }
+    .btn-desc:disabled:hover .ico { transform: translateY(100%); }
     .acciones { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 
     /* comprobador de mods (la ventanita) */
@@ -454,7 +479,7 @@
               </h3>
               <p>Entrá a la página del modpack y descargá específicamente la versión 1.8.0.</p>
             </div>
-            <a class="btn" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon/files/9743316" target="_blank" rel="noopener">Descargar ↗</a>
+           <a class="btn btn-desc" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon/files/9743316" target="_blank" rel="noopener"><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </a>
           </div>
 
           <div class="fila-paso">
@@ -472,7 +497,7 @@
             </div>
             <div class="acciones">
               <button class="btn sec" id="abrir-verificar" type="button">Verificar mis mods</button>
-              <a class="btn" href="mods.zip" download>↓ Descargar</a>
+              <a class="btn btn-desc" href="mods.zip" download><span class="txt">Descargar</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </a>
             </div>
           </div>
           <!-- boton del changelog-->
@@ -519,7 +544,7 @@
 
       <div id="resultado" hidden>
         <p class="resumen" id="resumen"></p>
-        <button class="btn" id="bajar-faltantes" type="button" hidden>Descargar faltantes</button>
+        <button class="btn btn-desc" id="bajar-faltantes" type="button" hidden><span class="txt">Descargar faltantes</span> <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg></span> </button>
         <p class="nota-chica" id="msg-faltantes" hidden></p>
         <ul class="lista-mods" id="lista-mods"></ul>
         <p class="nota-chica">Si un mod sale con la cruz pero tenés otra versión, bajá el zip de nuevo y reemplazalo.</p>
@@ -678,7 +703,7 @@
       faltan.forEach(mod => agregarItem(mod, false, jars.find(j => baseMod(j) === baseMod(mod))));
       estan.forEach(mod => agregarItem(mod, true));
       faltantesActuales = faltan;
-      btnFaltantes.textContent = 'Descargar faltantes (' + faltan.length + ')';
+      btnFaltantes.querySelector('.txt').textContent = 'Descargar faltantes (' + faltan.length + ')';
       btnFaltantes.hidden = faltan.length === 0;
 
       if (faltan.length === 0) {
