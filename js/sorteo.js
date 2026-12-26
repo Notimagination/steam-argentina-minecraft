@@ -34,7 +34,7 @@
 
   // tarjeta de un objeto, con la cantidad
   const PIEDRAS = { fire: 'Fuego', leaf: 'Hoja', water: 'Agua', thunder: 'Trueno', moon: 'Lunar', sun: 'Solar', dawn: 'Alba', dusk: 'Noche', shiny: 'Día', ice: 'Hielo' };
-  function cartaItem(id, cantidad) {
+  function datosItem(id) {
     const corto = id.split(':')[1];
     const mayus = t => t.replace(/\b\w/g, l => l.toUpperCase());
     let nombre = mayus(nombreItem(id)), tipo = '';
@@ -42,7 +42,11 @@
     if (corto.startsWith('exp_candy_')) { nombre = 'Caramelo Exp. ' + corto.slice(10).toUpperCase(); tipo = 'Caramelo'; }
     if (corto === 'rare_candy') { nombre = 'Caramelo Raro'; tipo = 'Caramelo'; }
     if (corto.endsWith('_stone') && PIEDRAS[corto.slice(0, -6)]) { nombre = 'Piedra ' + PIEDRAS[corto.slice(0, -6)]; tipo = 'Piedra evolutiva'; }
+    return { corto, nombre, tipo };
+  }
 
+  function cartaItem(id, cantidad) {
+    const { corto, nombre, tipo } = datosItem(id);
     const c = crear('article', 'carta carta-item');
     const img = crear('img', 'carta-img');
     img.src = 'assets/items/' + corto + '.png';
@@ -142,6 +146,32 @@
     $('sorteo-reloj').textContent = 'Faltan ' + (d ? d + 'd ' : '') + h + 'h ' + m + 'm ' + (s % 60) + 's';
   }
 
+  // una fila del historial: imagen, quien, q se llevo y cuando
+  function filaGanador(g) {
+    const li = crear('li');
+    const img = crear('img');
+    img.alt = '';
+    img.onerror = () => img.style.visibility = 'hidden';
+    let premio;
+    if (g.item) {
+      const d = datosItem(g.item);
+      img.src = 'assets/items/' + d.corto + '.png';
+      img.className = 'pixel';
+      premio = g.cantidad + ' × ' + d.nombre;
+    } else if (g.pokemon) {
+      const p = POKEMONES.find(x => x.id === g.pokemon);
+      img.src = 'assets/sorteo/' + g.pokemon + '.webp';
+      premio = (p ? p.nombre : g.pokemon) + ' shiny';
+    } else {
+      premio = 'Pokemon shiny, todavía sin elegir';
+    }
+    const texto = crear('div');
+    texto.append(crear('b', '', g.nombre), crear('span', '', premio));
+    // si todavia no eligio no hay imagen q mostrar
+    li.append(img.src ? img : crear('i', 'incognita', '?'), texto, crear('time', '', g.fecha));
+    return li;
+  }
+
   function cargar() {
     api('/sorteo').then(d => {
       const nueva = JSON.stringify(d);
@@ -151,8 +181,13 @@
       $('sorteo-activo').hidden = !s;
       $('sorteo-nada').hidden = !!s;
       $('sorteo-nada').textContent = 'Ahora no hay ningún sorteo activo.';
-      $('sorteo-ganador').hidden = !d.ganador;
+      // mientras no haya historial queda la linea del ultimo ganador
+      const historial = d.historial || [];
+      $('sorteo-ganador').hidden = !d.ganador || historial.length > 0;
       $('sorteo-ganador').textContent = d.ganador ? 'Último ganador: ' + d.ganador : '';
+      $('sorteo-historial').hidden = !historial.length;
+      $('sorteo-lista').replaceChildren(...historial.map(filaGanador));
+      $('sorteo-estado').hidden = !!s && !d.ganador && !historial.length;
       fin = s ? s.fin : 0;
       if (!s) return;
 
@@ -165,6 +200,7 @@
     }).catch(() => {
       firma = '';
       $('sorteo-activo').hidden = true;
+      $('sorteo-estado').hidden = false;
       $('sorteo-nada').hidden = false;
       $('sorteo-nada').textContent = 'No se pudo cargar el sorteo, probá en un rato.';
     });
