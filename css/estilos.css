@@ -701,6 +701,13 @@ dialog::backdrop { background: rgba(2, 5, 12, .5); -webkit-backdrop-filter: blur
   text-transform: uppercase;
   animation: shiny-sello 3s linear infinite;
 }
+/* la "i" de la esquina en "Comprobá si ganaste" */
+.sorteo-caja.con-info { position: relative; }
+.sorteo-caja.con-info h3 { padding-right: 36px; }
+.info.esquina { position: absolute; top: 22px; right: 22px; margin: 0; }
+.info.esquina .info-btn svg { width: 22px; height: 22px; }
+.tip .aparte { display: block; margin-top: 10px; }
+.tip .sello-shiny { position: static; display: inline-block; transform: none; padding: 0 8px; letter-spacing: .12em; }
 /* estrellitas de cuatro puntas */
 .destello {
   position: absolute;
