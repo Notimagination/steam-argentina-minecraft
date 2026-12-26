@@ -701,6 +701,22 @@ dialog::backdrop { background: rgba(2, 5, 12, .5); -webkit-backdrop-filter: blur
   text-transform: uppercase;
   animation: shiny-sello 3s linear infinite;
 }
+/* historial de ganadores */
+#sorteo-nada:not([hidden]) ~ #sorteo-historial:not([hidden]) { margin-top: 18px; }
+#sorteo-lista { list-style: none; margin: 8px 0 0; padding: 0; }
+#sorteo-lista li { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+#sorteo-lista li + li { border-top: 1px solid rgba(255, 255, 255, .1); }
+#sorteo-lista img, #sorteo-lista .incognita { flex: 0 0 64px; width: 64px; height: 48px; object-fit: contain; }
+#sorteo-lista .incognita { display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 22px; color: var(--gris); }
+#sorteo-lista img.pixel { image-rendering: pixelated; height: 32px; }
+#sorteo-lista div { flex: 1; min-width: 0; }
+#sorteo-lista b { display: block; color: var(--texto); font-size: 15px; overflow-wrap: anywhere; }
+#sorteo-lista span, #sorteo-lista time { color: var(--gris); font-size: 13px; }
+@media (max-width: 480px) {
+  #sorteo-lista li { gap: 8px; }
+  #sorteo-lista img, #sorteo-lista .incognita { flex-basis: 48px; width: 48px; height: 38px; }
+  #sorteo-lista time { font-size: 11px; }
+}
 /* la "i" de la esquina en "Comprobá si ganaste" */
 .sorteo-caja.con-info { position: relative; }
 .sorteo-caja.con-info h3 { padding-right: 36px; }
