@@ -208,6 +208,34 @@
       box-shadow: 0 5px 15px rgba(0, 0, 0, .1), inset 0 0 0 1px rgba(255, 255, 255, .15);
     }
     .btn:disabled, .btn:disabled:hover { transform: none; letter-spacing: .5px; }
+
+    /* la captura grande, arriba de la pagina */
+    .visor {
+      width: fit-content;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 32px);
+      padding: 0;
+      border: 0;
+      background: none;
+      overflow: visible;
+      opacity: 0;
+      transform: scale(.92);
+      transition: opacity .25s, transform .25s cubic-bezier(.4, 0, .2, 1);
+    }
+    .visor.abierto { opacity: 1; transform: none; }
+    .visor img {
+      display: block;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 100px);
+      border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .16);
+    }
+    .visor::backdrop { background: rgba(2, 5, 12, .8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .visor .btn { display: grid; margin: 14px auto 0; }
+    .captura { cursor: zoom-in; }
+    @media (prefers-reduced-motion: reduce) {
+      .visor { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -275,6 +303,36 @@
     </main>
 
   </div>
+  <!-- se abre al tocar una captura -->
+  <dialog class="visor" id="visor">
+    <img id="visor-img" alt="">
+    <button class="btn" id="visor-cerrar" type="button"><span class="txt">Cerrar</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></span></button>
+  </dialog>
+
   <script src="fondo.js"></script>
+  <script>
+    const visor = document.getElementById('visor');
+    const visorImg = document.getElementById('visor-img');
+
+    function cerrarVisor() {
+      visor.classList.remove('abierto');
+      setTimeout(() => visor.close(), 250); // espera a q termine la animacion
+    }
+
+    document.querySelectorAll('.captura').forEach(c => {
+      c.addEventListener('click', e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // con ctrl sigue abriendo en otra pestaña, para el que quiera, obivo
+        e.preventDefault();
+        visorImg.src = c.href;
+        visorImg.alt = c.querySelector('img').alt;
+        visor.showModal();
+        requestAnimationFrame(() => requestAnimationFrame(() => visor.classList.add('abierto')));
+      });
+    });
+
+    document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+    visor.addEventListener('click', e => { if (e.target !== visorImg) cerrarVisor(); }); // tocar afuera cierra
+    visor.addEventListener('cancel', e => { e.preventDefault(); cerrarVisor(); }); // tecla escape
+  </script>
 </body>
 </html>
