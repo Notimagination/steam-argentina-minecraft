@@ -557,6 +557,70 @@
       font-size: 14px;
     }
     .toast.show { transform: translate(-50%, 0); }
+
+    /* sorteos */
+    #sorteo[hidden], #sorteo [hidden] { display: none; }
+    .sorteo-caja {
+      background: var(--vidrio);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--borde);
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 14px;
+    }
+    .sorteo-caja h3 { margin: 0 0 4px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+    .sorteo-caja p { margin: 0; color: var(--gris); font-size: 14px; }
+    #sorteo-estado:not(:has(p:not([hidden]))) { display: none; }
+    #sorteo-reloj { color: var(--verde); font-weight: 600; }
+    #sorteo-costo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .cartas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 260px)); justify-content: center; gap: 14px; }
+    .cartas:not(:empty) { margin-top: 20px; }
+    .carta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      padding: 20px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .06);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+    }
+    .carta-img { width: 100%; height: 160px; object-fit: contain; }
+    .carta h3 { margin: 0; font-size: 19px; }
+    .carta p { flex: 1; font-size: 13px; }
+    .tipos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .tipo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px 3px 4px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, .1);
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 30px;
+    }
+    .tipo:not(:has(img)) { padding-left: 12px; }
+    .tipo img { width: 22px; height: 22px; }
+    #codigo-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    #codigo {
+      flex: 1;
+      min-width: 180px;
+      height: 52px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+      color: var(--texto);
+      font: 600 16px Consolas, "Courier New", monospace;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    #codigo:focus { outline: 2px solid var(--celeste); }
+    #codigo-aviso:not(:empty) { margin-top: 12px; color: var(--texto); }
   </style>
 </head>
 <body>
@@ -682,6 +746,34 @@
           </div>
         </div>
       </section>
+      <!-- sorteos. la maneja sorteo.js, queda oculta hasta poner la url -->
+      <section id="sorteo" hidden>
+        <h2>Sorteos</h2>
+        <p class="sub">Para anotarte escribí <b>/participo</b> dentro del server. Los items se cobran al anotarte.</p>
+
+        <div class="sorteo-caja" id="sorteo-activo" hidden>
+          <h3 id="sorteo-premio"></h3>
+          <p><span id="sorteo-reloj"></span> · <span id="sorteo-anotados"></span></p>
+          <div id="sorteo-costo"></div>
+          <div class="cartas" id="sorteo-cartas"></div>
+        </div>
+
+        <div class="sorteo-caja" id="sorteo-estado">
+          <p id="sorteo-nada">Cargando...</p>
+          <p id="sorteo-ganador" hidden></p>
+        </div>
+
+        <div class="sorteo-caja">
+          <h3>¿Ganaste?</h3>
+          <p>Poné el código que te llegó en el chat del juego.</p>
+          <form id="codigo-form">
+            <input id="codigo" maxlength="8" autocomplete="off" spellcheck="false" aria-label="Código de premio" placeholder="CÓDIGO">
+            <button class="btn" type="submit"><span class="txt">Ver mi premio</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></button>
+          </form>
+          <p id="codigo-aviso" role="status"></p>
+          <div class="cartas" id="premio-cartas"></div>
+        </div>
+      </section>
     </main>
 
     <!-- TODO: ver si le pongo un footer o algo -->
@@ -721,6 +813,8 @@
 
   <!-- lista de los mods del zip, la arma actualizar-lista.bat -->
   <script src="fondo.js"></script>
+  <script src="sorteo-pokemones.js"></script>
+  <script src="sorteo.js"></script>
   <script src="mods-lista.js"></script>
   <script>
     // copia la ip sin tener q seleccionarla. si el navegador no deja (pasa si abris el archivo suelto) muestra la ip en el cartel pa q la copien a mano
