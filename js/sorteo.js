@@ -58,6 +58,28 @@
   }
 
   // tarjeta de un pokemon
+  // brillitos de las cartas shiny: x %, y px, tamaño px, color, demora s
+  const DESTELLOS = [
+    [12, 58, 16, '#ffe9a8', 0], [86, 46, 11, '#ffffff', .5], [78, 112, 18, '#d9c8ff', 1.1],
+    [18, 138, 10, '#bfe8ff', 1.6], [90, 172, 13, '#ffd1ea', .3], [8, 196, 12, '#ffffff', 2],
+    [31, 36, 8, '#ffd1ea', 1.3], [66, 182, 9, '#ffe9a8', 1.8], [50, 78, 7, '#ffffff', .8],
+    [93, 250, 8, '#bfe8ff', 1.4], [7, 270, 9, '#ffe9a8', .9]
+  ];
+  let demora = 0;
+  function brillar(c) {
+    c.classList.add('carta-shiny');
+    // cada carta arranca en otro momento, pa q no titilen todas juntas
+    const corrido = (demora++ % 3) * .7;
+    c.style.setProperty('--espera', corrido + 's');
+    c.append(crear('span', 'sello-shiny', 'Shiny'));
+    DESTELLOS.forEach(([x, y, t, color, d]) => {
+      const e = crear('i', 'destello');
+      e.setAttribute('aria-hidden', 'true');
+      e.style.cssText = `left:${x}%;top:${y}px;--t:${t}px;--c:${color};--d:${d + corrido}s`;
+      c.append(e);
+    });
+  }
+
   function carta(id, alElegir) {
     const p = POKEMONES.find(x => x.id === id) || { id, nombre: id, tipos: [], texto: '' };
     const c = crear('article', 'carta');
@@ -95,6 +117,7 @@
       });
       c.append(b);
     }
+    brillar(c);
     return c;
   }
 
