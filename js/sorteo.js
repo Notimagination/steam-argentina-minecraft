@@ -84,7 +84,7 @@
     const p = POKEMONES.find(x => x.id === id) || { id, nombre: id, tipos: [], texto: '' };
     const c = crear('article', 'carta');
     const img = crear('img', 'carta-img');
-    img.src = 'assets/sorteo/' + p.id + '.png';
+    img.src = 'assets/sorteo/' + p.id + '.webp';
     img.alt = p.nombre;
     const tipos = crear('div', 'tipos');
     p.tipos.forEach(t => {
