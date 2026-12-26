@@ -1,0 +1,229 @@
+/* mismo estilo q el index, si se cambia algo hay temgop q cambiarlo en los 2 */
+:root {
+  --borde: rgba(255, 255, 255, .12);
+  --vidrio: rgba(12, 18, 30, .55);
+  --texto: #f4f7fb;
+  --gris: #a9b7ca;
+  --celeste: #74acdf;
+  --verde: #6ee0a8;
+  --sol: #f6b40e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #03050a;
+  color: var(--texto);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* el fondo que se mueve. si no hay webgl queda el degradado */
+#fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 100%, #12243f, #03050a 70%);
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  overflow-x: clip; /* los carteles ocultos se asomaban por el costado en el celu */
+}
+
+h2 { font-size: 32px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 6px; }
+
+.top { display: flex; justify-content: center; padding: 20px 0; }
+
+/* botones: el texto sube y aparece el icono */
+.btn {
+  display: inline-grid;
+  min-height: 52px;
+  min-width: 150px;
+  padding: 0 30px;
+  border-radius: 20px;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}
+.btn .txt, .btn .ico {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .4s, opacity .4s;
+}
+.btn .ico { transform: translateY(52px); opacity: 0; }
+.btn .ico svg { width: 22px; height: 22px; }
+.btn:hover .txt, .btn:focus-visible .txt { transform: translateY(-52px); opacity: 0; }
+.btn:hover .ico, .btn:focus-visible .ico { transform: none; opacity: 1; }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn:disabled .txt { transform: none; opacity: 1; }
+.btn:disabled .ico { transform: translateY(52px); opacity: 0; }
+.btn[hidden] { display: none; }
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-align: center;
+  margin: 40px 0 16px;
+  filter: drop-shadow(0 0 40px rgba(116, 172, 223, .5));
+}
+.intro { max-width: 640px; margin: 0 auto 40px; color: var(--gris); font-size: 16px; text-align: center; }
+.intro b { color: var(--texto); }
+
+/* los 3 pasos */
+.paso, .nota {
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+}
+.paso { padding: 24px; margin-bottom: 18px; }
+.cab { display: flex; gap: 16px; align-items: flex-start; }
+.num { flex: 0 0 50px; font-size: 30px; font-weight: 900; line-height: 1.2; color: var(--celeste); }
+.paso h3 { font-size: 19px; font-weight: 700; margin: 0 0 4px; }
+.paso p { margin: 0; color: var(--gris); font-size: 14px; }
+.paso p b { color: var(--texto); }
+
+/* la captura va abajo del texto, al hacer click se abre grande */
+.captura { display: block; margin-top: 18px; }
+.captura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  transition: box-shadow .3s;
+}
+.captura:hover img { box-shadow: 0 12px 48px rgba(116, 172, 223, .35); }
+
+/* la nota del final. no tan grande pero q se vea */
+.nota {
+  margin-top: 30px;
+  padding: 18px 22px;
+  border-color: rgba(246, 180, 14, .45);
+  font-size: 14px;
+  color: #c4d0dd;
+}
+.nota .etq { color: var(--sol); font-weight: 600; }
+.nota a { color: var(--celeste); text-decoration: underline; }
+.nota b { font-weight: 600; }
+
+/* colores de cada launcher, sacados de sus iconos */
+.c-sk {
+  background: linear-gradient(90deg, #b072ff, #5b86ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.c-modrinth { color: #1bd96a; }
+.c-curse { color: #f16436; }
+.c-xmcl { color: #e3e6ec; }
+
+.abajo { margin: 34px 0 0; text-align: center; }
+
+/* celu */
+@media (max-width: 700px) {
+  .paso { padding: 16px; }
+  .cab { gap: 12px; }
+  .num { flex-basis: 36px; font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before { display: none; }
+}
+
+/* botones de vidrio (estilo de Uiverse, by 3HugaDa3). van al final pa q pisen a los de arriba */
+:is(.btn, .launcher, .guia-btn, .gh, .cl-btn) {
+  border: none;
+  background: rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(15px);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .1), inset 0 0 0 1px rgba(255, 255, 255, .15);
+  overflow: hidden;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .1);
+  transition: all .4s cubic-bezier(.4, 0, .2, 1);
+}
+.btn, .gh, .cl-btn { position: relative; }
+:is(.btn, .launcher, .guia-btn, .gh, .cl-btn)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3), transparent);
+  transition: .6s;
+  pointer-events: none;
+}
+:is(.btn, .launcher, .guia-btn, .gh, .cl-btn)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, .1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+:is(.btn, .launcher, .guia-btn, .gh, .cl-btn):hover {
+  transform: translateY(-3px) scale(1.02);
+  background: rgba(255, 255, 255, .15);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, .15), inset 0 0 0 1px rgba(255, 255, 255, .2);
+  letter-spacing: 1.5px;
+}
+:is(.btn, .launcher, .guia-btn, .gh, .cl-btn):hover::before { left: 100%; }
+:is(.btn, .launcher, .guia-btn, .gh, .cl-btn):hover::after { opacity: 1; }
+:is(.btn, .launcher, .guia-btn, .gh, .cl-btn):active {
+  transform: translateY(1px) scale(.98);
+  background: rgba(255, 255, 255, .2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .1), inset 0 0 0 1px rgba(255, 255, 255, .15);
+}
+.btn:disabled, .btn:disabled:hover { transform: none; letter-spacing: .5px; }
+
+/* la captura grande, arriba de la pagina */
+.visor {
+  width: fit-content;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  opacity: 0;
+  transform: scale(.92);
+  transition: opacity .25s, transform .25s cubic-bezier(.4, 0, .2, 1);
+}
+.visor.abierto { opacity: 1; transform: none; }
+.visor img {
+  display: block;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 100px);
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .16);
+}
+.visor::backdrop { background: rgba(2, 5, 12, .8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.visor .btn { display: grid; margin: 14px auto 0; }
+.captura { cursor: zoom-in; }
+@media (prefers-reduced-motion: reduce) {
+  .visor { transition: none; }
+}
