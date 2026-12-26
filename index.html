@@ -573,7 +573,21 @@
     .sorteo-caja p { margin: 0; color: var(--gris); font-size: 14px; }
     #sorteo-estado:not(:has(p:not([hidden]))) { display: none; }
     #sorteo-reloj { color: var(--verde); font-weight: 600; }
-    #sorteo-costo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    #sorteo { border-top: 1px solid var(--borde); padding-top: 56px; }
+    /* requisitos y cartas miden lo mismo, asi "Requisitos:" arranca donde arranca la primera carta */
+    #sorteo-costo, #sorteo-cartas { width: 100%; max-width: 808px; margin-left: auto; margin-right: auto; }
+    #sorteo-costo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+    #sorteo-costo b { font-size: 14px; }
+    #sorteo-costo .tag { display: flex; align-items: center; gap: 8px; min-height: 40px; border-radius: 40px; padding: 4px 16px 4px 12px; color: var(--texto); }
+    #sorteo-costo img { width: 28px; height: 28px; image-rendering: pixelated; }
+    #sorteo-cartas:not(:empty) { grid-template-columns: repeat(3, minmax(0, 260px)); }
+    #sorteo-cartas:empty + * , #sorteo-activo.solo #sorteo-costo { margin-left: 0; }
+    @media (max-width: 700px) {
+      #sorteo { padding-top: 40px; }
+      #sorteo-costo, #sorteo-cartas { max-width: 260px; }
+      #sorteo-cartas:not(:empty) { grid-template-columns: minmax(0, 260px); }
+      #sorteo-activo.solo #sorteo-costo { max-width: none; }
+    }
     .cartas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 260px)); justify-content: center; gap: 14px; }
     .cartas:not(:empty) { margin-top: 20px; }
     .carta {
@@ -764,7 +778,7 @@
         </div>
 
         <div class="sorteo-caja">
-          <h3>¿Ganaste?</h3>
+          <h3>Comprobá si ganaste</h3>
           <p>Poné el código que te llegó en el chat del juego.</p>
           <form id="codigo-form">
             <input id="codigo" maxlength="8" autocomplete="off" spellcheck="false" aria-label="Código de premio" placeholder="CÓDIGO">
