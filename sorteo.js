@@ -32,6 +32,31 @@
     return e;
   }
 
+  // tarjeta de un objeto, con la cantidad
+  const PIEDRAS = { fire: 'Fuego', leaf: 'Hoja', water: 'Agua', thunder: 'Trueno', moon: 'Lunar', sun: 'Solar', dawn: 'Alba', dusk: 'Noche', shiny: 'Día', ice: 'Hielo' };
+  function cartaItem(id, cantidad) {
+    const corto = id.split(':')[1];
+    const mayus = t => t.replace(/\b\w/g, l => l.toUpperCase());
+    let nombre = mayus(nombreItem(id)), tipo = '';
+    if (corto.endsWith('_ball')) tipo = 'Pokébola';
+    if (corto.startsWith('exp_candy_')) { nombre = 'Caramelo Exp. ' + corto.slice(10).toUpperCase(); tipo = 'Caramelo'; }
+    if (corto === 'rare_candy') { nombre = 'Caramelo Raro'; tipo = 'Caramelo'; }
+    if (corto.endsWith('_stone') && PIEDRAS[corto.slice(0, -6)]) { nombre = 'Piedra ' + PIEDRAS[corto.slice(0, -6)]; tipo = 'Piedra evolutiva'; }
+
+    const c = crear('article', 'carta carta-item');
+    const img = crear('img', 'carta-img');
+    img.src = 'assets/items/' + corto + '.png';
+    img.alt = nombre;
+    img.onerror = () => img.remove();
+    c.append(crear('span', 'cantidad', 'x' + cantidad), img, crear('h3', '', nombre));
+    if (tipo) {
+      const tipos = crear('div', 'tipos');
+      tipos.append(crear('span', 'tipo', tipo));
+      c.append(tipos);
+    }
+    return c;
+  }
+
   // tarjeta de un pokemon
   function carta(id, alElegir) {
     const p = POKEMONES.find(x => x.id === id) || { id, nombre: id, tipos: [], texto: '' };
@@ -108,11 +133,11 @@
       fin = s ? s.fin : 0;
       if (!s) return;
 
-      $('sorteo-premio').textContent = s.opciones ? 'Un pokemon a elección' : s.cantidad + ' × ' + nombreItem(s.item);
+      $('sorteo-premio').textContent = s.opciones ? 'Un pokemon a elección' : 'Objeto utilizable';
       $('sorteo-anotados').textContent = s.anotados + (s.anotados === 1 ? ' anotado' : ' anotados');
       $('sorteo-activo').classList.toggle('solo', !s.opciones);
       $('sorteo-costo').replaceChildren(crear('b', '', 'Requisitos:'), ...Object.entries(s.costo).map(([id, n]) => requisito(id, n)));
-      $('sorteo-cartas').replaceChildren(...(s.opciones || []).map(id => carta(id)));
+      $('sorteo-cartas').replaceChildren(...(s.opciones ? s.opciones.map(id => carta(id)) : [cartaItem(s.item, s.cantidad)]));
       reloj();
     }).catch(() => {
       firma = '';
@@ -121,7 +146,6 @@
       $('sorteo-nada').textContent = 'No se pudo cargar el sorteo, probá en un rato.';
     });
   }
-
   // ---- el ganador pone su codigo ----
   const aviso = $('codigo-aviso');
 
