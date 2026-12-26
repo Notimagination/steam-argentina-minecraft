@@ -583,13 +583,29 @@
     #sorteo-costo .tag { display: flex; align-items: center; gap: 8px; min-height: 40px; border-radius: 40px; padding: 4px 16px 4px 12px; color: var(--texto); }
     #sorteo-costo img { width: 28px; height: 28px; image-rendering: pixelated; }
     #sorteo-cartas:not(:empty) { grid-template-columns: repeat(3, minmax(0, 260px)); }
-    #sorteo-cartas:empty + * , #sorteo-activo.solo #sorteo-costo { margin-left: 0; }
+    /* cuando se sortea un objeto va una sola carta al medio, y los requisitos a su ancho */
+    #sorteo-activo.solo #sorteo-costo { justify-content: center; }
+    #sorteo-activo.solo #sorteo-cartas { max-width: 260px; }
+    #sorteo-activo.solo #sorteo-cartas { grid-template-columns: minmax(0, 260px); }
+    .carta-item { position: relative; }
+    .carta-item .carta-img { height: 120px; margin: 18px 0; image-rendering: pixelated; }
+    .cantidad {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 14px;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, .12);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+      font-size: 16px;
+      font-weight: 800;
+    }
     @media (max-width: 700px) {
       #instalacion, #sorteo { padding-top: 40px; }
       .titulo svg { flex-basis: 26px; width: 26px; height: 26px; }
       #sorteo-costo, #sorteo-cartas { max-width: 260px; }
+      #sorteo-activo.solo #sorteo-costo { justify-content: flex-start; }
       #sorteo-cartas:not(:empty) { grid-template-columns: minmax(0, 260px); }
-      #sorteo-activo.solo #sorteo-costo { max-width: none; }
     }
     .cartas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 260px)); justify-content: center; gap: 14px; }
     .cartas:not(:empty) { margin-top: 20px; }
