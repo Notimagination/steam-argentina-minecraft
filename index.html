@@ -384,7 +384,6 @@
     }
     .toast.show { opacity: 1; }
 
-    /* celu. TODO: probar en uno de verdad, solo lo vi con el f12 */
     @media (max-width: 700px) {
       .launchers { grid-template-columns: repeat(2, 1fr); }
       .guia-btn { grid-column: 1 / -1; flex-direction: row; padding: 16px; }
@@ -449,6 +448,115 @@
       box-shadow: 0 5px 15px rgba(0, 0, 0, .1), inset 0 0 0 1px rgba(255, 255, 255, .15);
     }
     .btn:disabled, .btn:disabled:hover { transform: none; letter-spacing: .5px; }
+
+    /* ventanas (verificador y changelog) en vidrio, como el resto */
+    dialog {
+      width: min(560px, calc(100% - 32px));
+      max-height: calc(100vh - 32px);
+      border: 0;
+      border-radius: 28px;
+      background: rgba(14, 22, 38, .72);
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .16);
+    }
+    dialog[open] { animation: abrir .3s cubic-bezier(.4, 0, .2, 1); }
+    @keyframes abrir { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+    dialog::backdrop { background: rgba(2, 5, 12, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .dlg-in { padding: 30px 28px 26px; }
+    .dlg-in h3 { margin-right: 44px; font-size: 26px; font-weight: 800; letter-spacing: -.03em; }
+    .dlg-cerrar {
+      top: 18px;
+      right: 18px;
+      padding: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .08);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15);
+      color: var(--texto);
+      transition: transform .3s, background .3s;
+    }
+    .dlg-cerrar:hover { background: rgba(255, 255, 255, .18); transform: rotate(90deg); }
+    .dlg-cerrar svg { width: 18px; height: 18px; }
+
+    /* cada mod es una fila de vidrio */
+    .lista-mods { border: 0; border-radius: 0; max-height: min(320px, 40vh); padding-right: 4px; }
+    .lista-mods li, .lista-mods li:last-child {
+      margin-bottom: 8px;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .06);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+      transition: background .3s;
+    }
+    .lista-mods li:last-child { margin-bottom: 0; }
+    .lista-mods li:hover { background: rgba(255, 255, 255, .12); }
+    .lista-mods::-webkit-scrollbar-thumb, .cl-lista::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, .25); }
+
+    /* changelog: la fecha como etiqueta */
+    .cl-lista { max-height: min(440px, 60vh); padding-right: 6px; }
+    .cl-lista .lista-mods { max-height: none; padding-right: 0; }
+    .cl-fecha {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 40px;
+      background: rgba(116, 172, 223, .18);
+      box-shadow: inset 0 0 0 1px rgba(116, 172, 223, .45);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .cl-grupo h4 { text-transform: uppercase; letter-spacing: .18em; font-size: 11px; }
+
+    @media (max-width: 700px) {
+      .dlg-in { padding: 24px 18px 20px; }
+      .dlg-in h3 { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      dialog[open] { animation: none; }
+    }
+
+    /* cartelitos y aviso de ip copiada, mismo vidrio q las ventanas */
+    .tip {
+      background: rgba(14, 22, 38, .92);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 16px;
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+    }
+    .tip.corto { border-radius: 40px; padding: 7px 16px; }
+    .tip::after { background: rgb(15, 22, 37); border-color: rgba(255, 255, 255, .16); }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px 12px 14px;
+      white-space: nowrap;
+      background: rgba(14, 22, 38, .72);
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 40px;
+      -webkit-backdrop-filter: blur(28px);
+      backdrop-filter: blur(28px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+      font-weight: 600;
+      transform: translate(-50%, 16px) scale(.96);
+      transition: opacity .3s, transform .3s cubic-bezier(.4, 0, .2, 1);
+      z-index: 20;
+    }
+    .toast::before {
+      content: "✓";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(110, 224, 168, .16);
+      color: var(--verde);
+      font-size: 14px;
+    }
+    .toast.show { transform: translate(-50%, 0); }
   </style>
 </head>
 <body>
