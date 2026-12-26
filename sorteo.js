@@ -12,6 +12,19 @@
   const sinTilde = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const nombreItem = id => id.split(':').pop().replace(/_/g, ' ');
 
+  function requisito(id, n) {
+    const chip = crear('span', 'tag');
+    if (id.startsWith('cobblemon:')) {
+      const icono = crear('img');
+      icono.src = 'assets/items/' + id.split(':')[1] + '.png';
+      icono.alt = '';
+      icono.onerror = () => icono.remove();
+      chip.append(icono);
+    }
+    chip.append(n + ' × ' + nombreItem(id));
+    return chip;
+  }
+
   function crear(tag, clase, texto) {
     const e = document.createElement(tag);
     if (clase) e.className = clase;
@@ -97,7 +110,8 @@
 
       $('sorteo-premio').textContent = s.opciones ? 'Un pokemon a elección' : s.cantidad + ' × ' + nombreItem(s.item);
       $('sorteo-anotados').textContent = s.anotados + (s.anotados === 1 ? ' anotado' : ' anotados');
-      $('sorteo-costo').replaceChildren(...Object.entries(s.costo).map(([id, n]) => crear('span', 'tag', n + ' × ' + nombreItem(id))));
+      $('sorteo-activo').classList.toggle('solo', !s.opciones);
+      $('sorteo-costo').replaceChildren(crear('b', '', 'Requisitos:'), ...Object.entries(s.costo).map(([id, n]) => requisito(id, n)));
       $('sorteo-cartas').replaceChildren(...(s.opciones || []).map(id => carta(id)));
       reloj();
     }).catch(() => {
