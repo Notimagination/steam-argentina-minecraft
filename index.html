@@ -573,7 +573,9 @@
     .sorteo-caja p { margin: 0; color: var(--gris); font-size: 14px; }
     #sorteo-estado:not(:has(p:not([hidden]))) { display: none; }
     #sorteo-reloj { color: var(--verde); font-weight: 600; }
-    #sorteo { border-top: 1px solid var(--borde); padding-top: 56px; }
+    #instalacion, #sorteo { border-top: 1px solid var(--borde); padding-top: 56px; }
+    .titulo { display: flex; align-items: center; gap: 12px; }
+    .titulo svg { flex: 0 0 30px; width: 30px; height: 30px; color: var(--celeste); }
     /* requisitos y cartas miden lo mismo, asi "Requisitos:" arranca donde arranca la primera carta */
     #sorteo-costo, #sorteo-cartas { width: 100%; max-width: 808px; margin-left: auto; margin-right: auto; }
     #sorteo-costo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
@@ -583,7 +585,8 @@
     #sorteo-cartas:not(:empty) { grid-template-columns: repeat(3, minmax(0, 260px)); }
     #sorteo-cartas:empty + * , #sorteo-activo.solo #sorteo-costo { margin-left: 0; }
     @media (max-width: 700px) {
-      #sorteo { padding-top: 40px; }
+      #instalacion, #sorteo { padding-top: 40px; }
+      .titulo svg { flex-basis: 26px; width: 26px; height: 26px; }
       #sorteo-costo, #sorteo-cartas { max-width: 260px; }
       #sorteo-cartas:not(:empty) { grid-template-columns: minmax(0, 260px); }
       #sorteo-activo.solo #sorteo-costo { max-width: none; }
@@ -661,7 +664,7 @@
 
       <!-- launchers, los ultimos 2 son los q recomiendo yo -->
       <section>
-        <h2>Primero, el launcher</h2>
+        <h2 class="titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1-2 5-2 5s4-.5 5-2"/><path d="M12 15l-3-3c1.5-5 5-9 12-9 0 7-4 10.5-9 12z"/><path d="M9 12H5l2-4h5M12 15v4l4-2v-5"/></svg>Primero, el launcher</h2>
         <p class="sub">Estos son los que más se suelen usar. Te dejo también mis dos favoritos.</p>
 
         <div class="launchers">
@@ -697,7 +700,7 @@
 
       <!-- pasos. empiezan en el 02 xq el 01 es elegir el launcehr -->
       <section id="instalacion">
-        <h2>Cómo sumarte</h2>
+        <h2 class="titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Cómo sumarte</h2>
         <p class="sub">Seguí esto tranqui, paso por paso. No tiene mucha vuelta.</p>
 
         <div class="pasos">
@@ -762,7 +765,7 @@
       </section>
       <!-- sorteos. la maneja sorteo.js, queda oculta hasta poner la url -->
       <section id="sorteo" hidden>
-        <h2>Sorteos</h2>
+        <h2 class="titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8C10 3 6 3.5 7 6.5 7.5 8 12 8 12 8zm0 0c2-5 6-4.5 5-1.500C16.500 8 12 8 12 8z"/></svg>Sorteos</h2>
         <p class="sub">Para anotarte escribí <b>/participo</b> dentro del server. Los items se cobran al anotarte.</p>
 
         <div class="sorteo-caja" id="sorteo-activo" hidden>
