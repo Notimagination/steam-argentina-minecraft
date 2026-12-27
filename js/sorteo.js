@@ -180,7 +180,8 @@
       const s = d.sorteo;
       $('sorteo-activo').hidden = !s;
       $('sorteo-nada').hidden = !!s;
-      $('sorteo-nada').textContent = 'Ahora no hay ningún sorteo activo.';
+      // si el ultimo se cancelo, se explica por q
+      $('sorteo-nada').textContent = d.aviso || 'Ahora no hay ningún sorteo activo.';
       // mientras no haya historial queda la linea del ultimo ganador
       const historial = d.historial || [];
       $('sorteo-ganador').hidden = !d.ganador || historial.length > 0;
@@ -192,7 +193,8 @@
       if (!s) return;
 
       $('sorteo-premio').textContent = s.opciones ? 'Un pokemon a elección' : 'Objeto utilizable';
-      $('sorteo-anotados').textContent = s.anotados + (s.anotados === 1 ? ' anotado' : ' anotados');
+      $('sorteo-anotados').textContent = s.anotados + (s.anotados === 1 ? ' anotado' : ' anotados') +
+        (s.minimo ? ' (mínimo ' + s.minimo + ')' : '');
       $('sorteo-activo').classList.toggle('solo', !s.opciones);
       $('sorteo-costo').replaceChildren(crear('b', '', 'Requisitos:'), ...Object.entries(s.costo).map(([id, n]) => requisito(id, n)));
       $('sorteo-cartas').replaceChildren(...(s.opciones ? s.opciones.map(id => carta(id)) : [cartaItem(s.item, s.cantidad)]));
