@@ -57,6 +57,8 @@ h2 { font-size: 32px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 6px;
   transition: transform .3s, box-shadow .3s;
 }
 .gh svg { width: 22px; height: 22px; }
+.top { gap: 10px; }
+.gh.wiki-btn { width: auto; border-radius: 40px; gap: 8px; padding: 0 20px; font-weight: 700; text-decoration: none; }
 
 /* portada: ocupa toda la pantalla */
 .hero {
