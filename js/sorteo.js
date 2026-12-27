@@ -84,6 +84,23 @@
     });
   }
 
+  // panel de stats q aparece al pasar el mouse (o tocando, en el celu)
+  const NOMBRES_STATS = ['Vida', 'Ataque', 'Defensa', 'At. esp.', 'Def. esp.', 'Velocidad'];
+  const STAT_MAX = 160; // con este valor la barra queda llena
+  function panelStats(stats) {
+    const panel = crear('div', 'stats');
+    panel.append(crear('b', 'stats-titulo', 'Stats base'));
+    stats.forEach((v, i) => {
+      const fila = crear('div', 'stat');
+      const barra = crear('i');
+      barra.style.setProperty('--v', Math.min(v / STAT_MAX, 1));
+      fila.append(crear('span', '', NOMBRES_STATS[i]), crear('strong', '', v), barra);
+      panel.append(fila);
+    });
+    panel.append(crear('small', '', 'Total ' + stats.reduce((a, b) => a + b, 0)));
+    return panel;
+  }
+
   function carta(id, alElegir) {
     const p = POKEMONES.find(x => x.id === id) || { id, nombre: id, tipos: [], texto: '' };
     const c = crear('article', 'carta');
@@ -122,6 +139,11 @@
       c.append(b);
     }
     brillar(c);
+    if (p.stats) {
+      c.append(panelStats(p.stats));
+      c.classList.toggle('con-boton', !!alElegir);
+      c.tabIndex = 0; // en el celu un toque le da foco y tocar afuera lo saca
+    }
     return c;
   }
 
