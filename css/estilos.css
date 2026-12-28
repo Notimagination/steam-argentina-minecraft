@@ -726,6 +726,11 @@ dialog::backdrop { background: rgba(2, 5, 12, .5); -webkit-backdrop-filter: blur
 .info.esquina .info-btn svg { width: 22px; height: 22px; }
 .tip .aparte { display: block; margin-top: 10px; }
 .tip .sello-shiny { position: static; display: inline-block; transform: none; padding: 0 8px; letter-spacing: .12em; }
+/* cartelito de "ya lo tenes" en las tarjetas del premio */
+.tengo { display: block; margin: 2px auto 0; padding: 5px 12px; border-radius: 40px; font-size: 13px; font-weight: 700; width: max-content; max-width: 100%; box-sizing: border-box; }
+.tengo.t0 { background: rgba(122, 199, 79, .18); border: 1px solid #7ac74f; color: #cdf5b6; }
+.tengo.t1 { background: rgba(255, 90, 100, .18); border: 1px solid #ef5f6b; color: #ffc4c8; }
+.tengo .sello-shiny { position: static; display: inline-block; transform: none; padding: 0 8px; letter-spacing: .12em; font-size: 11px; }
 /* stats al pasar el mouse por un pokemon */
 .stats {
   position: absolute;
@@ -745,6 +750,7 @@ dialog::backdrop { background: rgba(2, 5, 12, .5); -webkit-backdrop-filter: blur
   transition: opacity .25s, visibility .25s;
 }
 .carta.con-boton .stats { bottom: 76px; } /* q no tape el boton de elegir */
+.carta.con-boton.con-tengo .stats { bottom: 116px; } /* ni el cartelito */
 .stats-titulo { color: var(--texto); font-size: 14px; text-align: center; }
 .stats small { color: var(--gris); font-size: 12px; text-align: center; }
 .stat { display: grid; grid-template-columns: 64px 28px 1fr; align-items: center; gap: 6px; font-size: 12px; }
