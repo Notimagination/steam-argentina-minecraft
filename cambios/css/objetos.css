@@ -1,0 +1,57 @@
+/* la pagina de los ojetos */
+.objetos { max-width: 1200px; margin: 0 auto; padding: 24px 16px 50px; }
+.objetos h1 { text-align: center; text-transform: uppercase; font-size: 46px; font-weight: 900; letter-spacing: -.03em; margin: 0 0 20px; line-height: 1.1; }
+.tres { display: grid; grid-template-columns: 215px minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.caja { background: rgba(14, 18, 32, .9); border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px; padding: 14px; }
+
+/* cada icono es un pedasito de la imagen grande */
+.ic { display: inline-block; flex: none; width: var(--t, 48px); height: var(--t, 48px); image-rendering: pixelated; background-image: url(../assets/objetos/iconos.png); background-size: calc(var(--col) * var(--t, 48px)) calc(var(--fil) * var(--t, 48px)); background-position: calc(var(--x) * var(--t, 48px) * -1) calc(var(--y) * var(--t, 48px) * -1); }
+
+/* las categorias al costado isquierdo */
+.menu-cat { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.menu-cat button { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 0; border-radius: 12px; background: none; color: #dde3f5; font: inherit; font-size: 14px; text-align: left; cursor: pointer; white-space: nowrap; }
+.menu-cat button:hover { background: rgba(255, 255, 255, .07); }
+.menu-cat button[aria-pressed="true"] { background: rgba(47, 111, 228, .28); box-shadow: inset 0 0 0 1px #5b8ff0; }
+.menu-cat i { font-style: normal; font-size: 12px; opacity: .55; }
+
+#buscar { width: 100%; padding: 13px 20px; border-radius: 40px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(14, 18, 32, .9); color: #fff; font: inherit; font-size: 15px; }
+#cuantos { margin: 8px 6px 0; font-size: 13px; opacity: .65; }
+#lista h2 { font-size: 15px; letter-spacing: 0; margin: 18px 4px 8px; }
+.grilla-ob { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.ob { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px 9px; border-radius: 14px; background: rgba(14, 18, 32, .9); border: 1px solid rgba(255, 255, 255, .1); color: inherit; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.3; cursor: pointer; overflow-wrap: anywhere; content-visibility: auto; contain-intrinsic-size: auto 104px; transition: border-color .2s, transform .2s; }
+.ob:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .35); }
+.ob[aria-pressed="true"] { border-color: #5b8ff0; background: rgba(47, 111, 228, .25); }
+
+/* la fichita de la derecha */
+.ficha { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow-y: auto; text-align: center; }
+.ficha .vacia { opacity: .7; font-size: 14px; margin: 24px 6px; }
+.ficha h3 { margin: 8px 0 2px; font-size: 20px; }
+.ficha .desc { font-size: 13px; opacity: .85; margin: 6px 0 0; }
+.ficha h4 { text-align: left; font-size: 13px; margin: 18px 0 8px; }
+.receta { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.mesa { display: grid; grid-template-columns: repeat(3, 46px); gap: 4px; }
+.hueco { position: relative; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 8px; padding: 0; background: rgba(255, 255, 255, .08); color: inherit; font: inherit; font-size: 9px; line-height: 1.1; overflow: hidden; --t: 34px; }
+button.hueco { cursor: pointer; }
+button.hueco:hover { background: rgba(255, 255, 255, .18); }
+/* el cartelito con el nombre */
+.globo { position: fixed; z-index: 40; transform: translate(-50%, -100%); padding: 6px 12px; border-radius: 10px; background: rgba(9, 12, 24, .96); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); color: #fff; font-size: 13px; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.globo.ver { opacity: 1; visibility: visible; }
+.usa { list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; text-align: left; opacity: .85; }
+.usos { display: flex; flex-wrap: wrap; gap: 4px; }
+.id { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, .45); font: 12px monospace; text-align: left; overflow-wrap: anywhere; }
+.id button { flex: none; border: 0; background: none; color: #9cc0ff; font: 700 12px sans-serif; cursor: pointer; }
+.cerrar { display: none; }
+.creditos { margin-top: 34px; text-align: center; font-size: 12px; opacity: .6; }
+
+@media (max-width: 960px) {
+  .objetos h1 { font-size: 34px; }
+  .tres { display: block; }
+  /* en el celu las categorias qedan en una fila q se desliza */
+  .menu-cat { position: static; flex-direction: row; overflow-x: auto; max-height: none; padding: 0 0 10px; border: 0; background: none; border-radius: 0; }
+  .menu-cat button { background: rgba(255, 255, 255, .08); }
+  .grilla-ob { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  /* y la ficha sube dsde abajo */
+  .ficha { display: none; position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 78vh; border-radius: 22px 22px 0 0; background: #0e1220; box-shadow: 0 -12px 40px rgba(0, 0, 0, .7); }
+  .ficha.abierta { display: block; }
+  .cerrar { display: block; position: sticky; top: 0; margin-left: auto; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #262c42; color: #fff; font-size: 18px; cursor: pointer; }
+}

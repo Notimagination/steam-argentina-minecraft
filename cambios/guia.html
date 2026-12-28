@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de configuración — Steam Argentina</title>
+  <link rel="icon" href="assets/STEAM.webp">
+
+  <link rel="stylesheet" href="css/guia.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+  <canvas id="fondo"></canvas>
+
+  <!-- la varra pa moverse por la pagina -->
+  <nav class="barra">
+    <a href="index.html">Inicio</a>
+    <a href="guia.html" class="on" aria-current="page">Guía</a>
+    <a href="pokedex.html">Pokédex</a>
+    <a href="objetos.html">Objetos</a>
+    <a class="barra-gh" href="https://github.com/Notimagination/steam-argentina-minecraft/tree/main" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+  </nav>
+
+  <div class="wrap">
+
+
+    <main>
+      <h1>Guía de <span>configuración</span></h1>
+      <p class="intro">Esto es muy parecido para todos los launchers, pero acá lo hago con <b>XMCL</b> (X Minecraft Launcher) de ejemplo. Son solo 3 pasos.</p>
+
+      <!-- paso 1 -->
+      <div class="paso">
+        <div class="cab">
+          <div class="num">01</div>
+          <div>
+            <h3>Andá al icono del mercado</h3>
+            <p>Lo vas a ver en la barra de la izquierda, abajo del icono de usuario.</p>
+          </div>
+        </div>
+        <a class="captura" href="assets/GUIA_PASO1.webp" target="_blank" rel="noopener">
+          <img src="assets/GUIA_PASO1.webp" alt="XMCL, con el icono del mercado marcado en rojo abajo del icono de usuario" loading="lazy">
+        </a>
+      </div>
+
+      <!-- paso 2 -->
+      <div class="paso">
+        <div class="cab">
+          <div class="num">02</div>
+          <div>
+            <h3>Buscá el modpack Cobbleverse</h3>
+            <p>Te van a aparecer 2 modpacks iguales. Son lo mismo, lo único que cambia es dónde está subido (Modrinth o CurseForge). Ninguno tiene ventaja ni desventaja, así que da igual cuál elijas.</p>
+          </div>
+        </div>
+        <a class="captura" href="assets/GUIA_PASO2.webp" target="_blank" rel="noopener">
+          <img src="assets/GUIA_PASO2.webp" alt="Búsqueda de Cobbleverse en XMCL, con los dos resultados iguales marcados" loading="lazy">
+        </a>
+      </div>
+
+      <!-- paso 3 -->
+      <div class="paso">
+        <div class="cab">
+          <div class="num">03</div>
+          <div>
+            <h3>Dale al botón de instalar</h3>
+            <p>Ahí te va a preguntar qué versión querés descargar. Elegí la <b>1.8.0</b> y la instalás. Y ya está, eso es todo.</p>
+          </div>
+        </div>
+        <a class="captura" href="assets/GUIA_PASO3.webp" target="_blank" rel="noopener">
+          <img src="assets/GUIA_PASO3.webp" alt="Ventana de instalación de XMCL con la versión 1.8.0 de Cobbleverse marcada" loading="lazy">
+        </a>
+      </div>
+
+      <!-- nota del final -->
+      <div class="nota">
+        <span class="etq">Nota:</span> Si usás <b class="c-sk">SKLauncher</b> o el launcher original, estos no poseen actualizador de modpacks automático, por lo cual, en caso de que algún día decida cambiar la versión, vas a tener que bajarla de nuevo (la voy a subir <a href="index.html#instalacion">acá</a> igual). Si usás <b class="c-modrinth">Modrinth</b>, <b class="c-curse">CurseForge</b> o <b class="c-xmcl">XMCL</b>, estos poseen actualización automática (ojo, solo actualizar cuando YO publique que se actualizó, caso contrario, podría no funcionarte).
+      </div>
+
+      <p class="abajo"><a class="btn" href="index.html#instalacion"><span class="txt">Volver a los pasos</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span></a></p>
+    </main>
+
+  </div>
+  <!-- se abre al tocar una captura -->
+  <dialog class="visor" id="visor">
+    <img id="visor-img" alt="">
+    <button class="btn" id="visor-cerrar" type="button"><span class="txt">Cerrar</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></span></button>
+  </dialog>
+
+  <!-- mis derechos, bien abajo de todo -->
+  <footer class="derechos">
+    © 2026 Notimagination · Steam Argentina. Todos los derechos reservados sobre el diseño de la página.<br>
+    Pokémon, Minecraft y Cobblemon son de sus respectivos dueños.
+  </footer>
+
+  <script src="js/fondo.js"></script>
+  <script src="js/guia.js"></script>
+</body>
+</html>
