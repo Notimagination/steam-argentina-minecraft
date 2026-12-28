@@ -1,0 +1,101 @@
+/* la wiki. usa de base estilos.css */
+html { scroll-behavior: smooth; }
+.wiki { max-width: 1040px; margin: 0 auto; padding: 90px 18px 40px; position: relative; z-index: 1; }
+.panel {
+  background: var(--vidrio);
+  border: 1px solid var(--borde);
+  border-radius: 24px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 24px;
+  margin-bottom: 18px;
+  scroll-margin-top: 18px;
+}
+.panel h2 { margin: 0 0 16px; font-size: 21px; border-left: 4px solid #7ac74f; padding-left: 12px; }
+
+.ficha { display: grid; grid-template-columns: 360px 1fr; gap: 28px; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 18% 45%, color-mix(in srgb, var(--a, #7ac74f) 30%, transparent), transparent 55%), radial-gradient(circle at 85% 0, color-mix(in srgb, var(--b, #9a43a8) 26%, transparent), transparent 55%), var(--vidrio); }
+#marca { position: absolute; right: 8px; bottom: -22px; font: 800 130px/1 "JetBrains Mono", monospace; color: rgba(255, 255, 255, .045); pointer-events: none; }
+#visor3d { position: relative; width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+#visor3d:active { cursor: grabbing; }
+#visor3d canvas { width: 100%; height: 100%; display: block; }
+#cargando { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gris); font-size: 14px; }
+.controles { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+.controles select {
+  padding: 9px 14px; border-radius: 40px; border: 1px solid var(--borde);
+  background: #111826; color: var(--texto); font: inherit; font-size: 14px; cursor: pointer;
+}
+.interruptor { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 40px; border: 1px solid var(--borde); background: #111826; font-size: 13px; font-weight: 700; cursor: pointer; }
+.interruptor input { appearance: none; width: 34px; height: 18px; margin: 0; border-radius: 20px; background: rgba(255, 255, 255, .18); position: relative; cursor: pointer; transition: background .2s; }
+.interruptor input::before { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.interruptor input:checked { background: #e6b84a; }
+.interruptor input:checked::before { transform: translateX(16px); }
+
+.info-ficha { position: relative; align-self: center; }
+.info-ficha h1 { margin: 10px 0; font-size: clamp(36px, 6vw, 58px); line-height: 1; }
+.chips, .nubes, #tipos { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 4px 12px; border-radius: 40px; background: rgba(255, 255, 255, .09); font-size: 13px; }
+.chip.numero { font-family: "JetBrains Mono", monospace; font-weight: 700; }
+.tipo-wiki { padding: 6px 18px; border-radius: 40px; font-weight: 700; font-size: 14px; }
+#descripcion { color: var(--gris); line-height: 1.6; }
+#medidas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.pestanas { display: flex; gap: 4px; overflow-x: auto; padding: 8px; border-radius: 18px; }
+.pestanas button { padding: 8px 14px; border: 0; border-radius: 40px; background: none; color: var(--texto); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.pestanas button:hover { background: rgba(255, 255, 255, .1); }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.dato { padding: 10px 16px; border-radius: 14px; border: 1px solid var(--borde); background: rgba(255, 255, 255, .04); }
+.dato span { display: block; color: var(--gris); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.dato b { font-size: 16px; }
+
+#cadena { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.paso { display: flex; align-items: center; gap: 14px; }
+.eslabon { display: flex; flex-direction: column; align-items: center; color: var(--texto); text-decoration: none; min-width: 120px; padding: 12px 18px; border-radius: 18px; border: 1px solid var(--borde); background: rgba(255, 255, 255, .05); font-weight: 800; }
+.eslabon.actual { border-color: #7ac74f; background: rgba(122, 199, 79, .14); }
+.flecha { color: var(--gris); font-size: 13px; }
+
+.barra { display: grid; grid-template-columns: 110px 40px 1fr; align-items: center; gap: 12px; padding: 7px 0; font-size: 14px; }
+.barra span { color: var(--gris); }
+.barra b { text-align: right; }
+.barra i { height: 10px; border-radius: 10px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+.barra i::before { content: ''; display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: #7ac74f; }
+#total, .nota { color: var(--gris); font-size: 13px; }
+
+details { margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 700; padding: 6px 0; }
+details .nubes { padding-top: 8px; }
+
+.creditos { text-align: center; color: var(--gris); font-size: 12px; line-height: 1.7; padding: 18px 12px 0; }
+.creditos a { color: var(--texto); }
+
+@media (max-width: 760px) {
+  .ficha { grid-template-columns: 1fr; }
+  #visor3d { max-width: 340px; margin: 0 auto; }
+}
+
+/* la grilla de la pokedex */
+.titulo-dex { margin: 0 0 16px; text-align: center; font-size: clamp(34px, 7vw, 54px); }
+.filtros input {
+  width: 100%; box-sizing: border-box; padding: 14px 20px; margin-bottom: 14px; border-radius: 40px;
+  border: 1px solid var(--borde); background: rgba(255, 255, 255, .06); color: var(--texto); font: inherit; font-size: 16px;
+}
+.filtros .chips { margin-bottom: 10px; }
+.filtros button.chip { border: 1px solid transparent; color: var(--texto); font: inherit; font-size: 13px; cursor: pointer; }
+.filtros button.chip[aria-pressed="true"] { background: var(--tipo, #2f6fe4); border-color: rgba(255, 255, 255, .5); font-weight: 700; }
+.filtros .nota { margin: 6px 0 0; }
+#grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.mon {
+  display: flex; flex-direction: column; align-items: center; padding: 8px 6px 10px; border-radius: 16px;
+  border: 1px solid var(--borde); color: var(--texto); text-decoration: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--tipo) 20%, transparent), transparent 70%), rgba(12, 18, 30, .72);
+  transition: transform .2s, border-color .2s;
+  content-visibility: auto; contain-intrinsic-size: auto 168px;
+}
+.mon[hidden] { display: none; }
+.mon:hover, .mon:focus-visible { transform: translateY(-4px); border-color: var(--tipo); }
+.mon img, .sin-foto { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.sin-foto { display: grid; place-items: center; font-style: normal; font-size: 34px; color: var(--gris); }
+.mon b { font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+.mon span { font: 11px "JetBrains Mono", monospace; color: var(--gris); }
+.eslabon img { width: 90px; height: 90px; }
