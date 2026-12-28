@@ -1,4 +1,4 @@
-// pagina de objetos. los datos salen de assets/objetos/objetos.json
+// pagina de objetos. saco todo de assets/objetos/objetos.json
 (function () {
   const $ = id => document.getElementById(id);
   let datos, porId, categoria = '', elegido = '';
@@ -10,7 +10,7 @@
     return e;
   }
 
-  // recorte del icono numero i
+  // recorto el icono q toca
   function icono(i) {
     const e = crear('span', 'ic');
     e.style.setProperty('--x', i % datos.columnas);
@@ -18,7 +18,7 @@
     return e;
   }
 
-  // pa buscar sin q importen los acentos
+  // pa q busque igual aunqe no pongan los asentos
   const limpio = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
   function lista() {
@@ -63,13 +63,37 @@
     $('categorias').replaceChildren(...botones);
   }
 
-  // una casilla de la receta. si es un objeto de cobblemon se puede tocar
+  // cartelito con el nombre, igual q el de los requisitos. va suelto en la
+  // pagina pa q la ficha no lo corte
+  const globo = crear('div', 'globo');
+  globo.setAttribute('aria-hidden', 'true');
+  document.body.append(globo);
+
+  function ponerNombre(e, nombre) {
+    e.dataset.nombre = nombre;
+    e.setAttribute('aria-label', nombre);
+  }
+
+  function mostrarGlobo(e) {
+    globo.textContent = e.dataset.nombre;
+    const r = e.getBoundingClientRect();
+    const mitad = globo.offsetWidth / 2;
+    // q no se salga de la pantalla por los costados
+    const x = Math.min(Math.max(r.left + r.width / 2, mitad + 8), document.documentElement.clientWidth - mitad - 8);
+    globo.style.left = x + 'px';
+    globo.style.top = (r.top - 8) + 'px';
+    globo.classList.add('ver');
+  }
+
+  const esconderGlobo = () => globo.classList.remove('ver');
+
+  // un cuadradito de la reseta. si es de cobblemon lo podes tocar
   function hueco(clave) {
     const ing = clave && datos.ingredientes[clave];
     if (!ing) return crear('span', 'hueco');
     const va = ing.o && porId[ing.o];
     const e = crear(va ? 'button' : 'span', 'hueco');
-    e.title = ing.n + (ing.v ? ' (o parecido)' : '');
+    ponerNombre(e, ing.n + (ing.v ? ' (o parecido)' : ''));
     if (ing.i < 0) e.textContent = ing.n;
     else e.append(icono(ing.i));
     if (va) { e.type = 'button'; e.onclick = () => mostrar(ing.o); }
@@ -93,7 +117,7 @@
     sale.append(icono(o.i));
     fila.append(entrada, crear('span', '', '→'), sale, crear('b', '', r.c > 1 ? '×' + r.c : ''));
 
-    // la lista escrita, q en el celu no hay tooltip
+    // lo pongo tmb escrito pq en el celu no hay tooltip
     const cuenta = new Map();
     r.g.filter(Boolean).forEach(k => cuenta.set(k, (cuenta.get(k) || 0) + 1));
     const usa = crear('ul', 'usa');
@@ -106,6 +130,7 @@
   }
 
   function cerrar() {
+    esconderGlobo();
     $('ficha').classList.remove('abierta');
   }
 
@@ -113,6 +138,7 @@
     const o = porId[id];
     if (!o) return;
     elegido = id;
+    esconderGlobo();
     document.querySelectorAll('.ob').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
 
     const x = crear('button', 'cerrar', '×');
@@ -128,14 +154,14 @@
     if (o.r) partes.push(...o.r.map(r => receta(o, r)));
     else partes.push(crear('p', 'desc', 'Este objeto no tiene receta: no se puede fabricar.'));
 
-    // en q otras recetas se usa
+    // en q otras cosas se ocupa
     const sirve = datos.objetos.filter(p => (p.r || []).some(r => r.g.includes('cobblemon:' + id)));
     if (sirve.length) {
       const usos = crear('div', 'usos');
       sirve.forEach(p => {
         const boton = crear('button', 'hueco');
         boton.type = 'button';
-        boton.title = p.n;
+        ponerNombre(boton, p.n);
         boton.append(icono(p.i));
         boton.onclick = () => mostrar(p.id);
         usos.append(boton);
@@ -168,6 +194,16 @@
       categorias();
       lista();
       $('buscar').addEventListener('input', lista);
+      // con el mouse o con el teclado, aparece el nombre
+      const ficha = $('ficha');
+      ficha.addEventListener('pointerover', e => {
+        const c = e.target.closest('[data-nombre]');
+        if (c && e.pointerType === 'mouse') mostrarGlobo(c);
+      });
+      ficha.addEventListener('pointerout', esconderGlobo);
+      ficha.addEventListener('focusin', e => { if (e.target.matches('[data-nombre]:focus-visible')) mostrarGlobo(e.target); });
+      ficha.addEventListener('focusout', esconderGlobo);
+      window.addEventListener('scroll', esconderGlobo, true);
       $('lista').addEventListener('click', e => {
         const b = e.target.closest('.ob');
         if (b) mostrar(b.dataset.id);
