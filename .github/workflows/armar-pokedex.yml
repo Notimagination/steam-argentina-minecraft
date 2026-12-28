@@ -1,6 +1,5 @@
 name: Armar la Pokedex
 
-# se corre a mano: pestaña Actions -> Armar la Pokedex -> Run workflow
 on:
   workflow_dispatch:
 
@@ -8,7 +7,7 @@ permissions:
   contents: write
 
 env:
-  # copia publica de Cobblemon 1.8.2 (solo se leen sus json y png). fijada a un commit
+
   FUENTE: https://github.com/Scwunge/cobblemon-port-26.1.2
   COMMIT: 46200810e5d8d1c602e3f849fd36e1a82febcfa5
 
