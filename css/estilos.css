@@ -573,6 +573,10 @@ dialog::backdrop { background: rgba(2, 5, 12, .5); -webkit-backdrop-filter: blur
 #sorteo-costo, #sorteo-cartas { width: 100%; max-width: 808px; margin-left: auto; margin-right: auto; }
 #sorteo-costo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
 #sorteo-costo b { font-size: 14px; }
+/* los requisitos usan todo el ancho de la caja y, si no entran, bajan centrados */
+@media (min-width: 701px) {
+  #sorteo-activo:not(.solo) #sorteo-costo { max-width: none; justify-content: center; }
+}
 #sorteo-costo .tag { display: flex; align-items: center; gap: 8px; min-height: 40px; border-radius: 40px; padding: 4px 16px 4px 12px; color: var(--texto); }
 #sorteo-costo img { width: 28px; height: 28px; image-rendering: pixelated; }
 #sorteo-cartas:not(:empty) { grid-template-columns: repeat(3, minmax(0, 260px)); }
