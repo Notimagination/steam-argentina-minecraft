@@ -14,7 +14,7 @@
 
   function requisito(id, n) {
     const chip = crear('span', 'tag');
-    if (id.startsWith('cobblemon:')) {
+    if (id.startsWith('cobblemon:') || id.startsWith('minecraft:')) {
       const icono = crear('img');
       icono.src = 'assets/items/' + id.split(':')[1] + '.png';
       icono.alt = '';
