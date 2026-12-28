@@ -1,5 +1,3 @@
-# arma assets/pokedex/ a partir de los archivos de Cobblemon.
-# uso: python armar_pokedex.py <carpeta resources de cobblemon> <carpeta de salida>
 import json, os, re, sys, glob, shutil
 from PIL import Image
 
