@@ -1,5 +1,3 @@
-# saca la foto de cada pokemon pa la grilla, con el mismo visor de la pagina
-# uso: python miniaturas.py <raiz del repo>
 import base64, functools, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 
