@@ -206,6 +206,26 @@
     return li;
   }
 
+  // los q ya estan anotados, cada uno con la cabecita de su skin
+  function mostrarNombres(nombres) {
+    let caja = $('sorteo-nombres');
+    if (!caja) {
+      caja = crear('div');
+      caja.id = 'sorteo-nombres';
+      $('sorteo-activo').append(caja);
+    }
+    caja.hidden = !nombres.length;
+    caja.replaceChildren(crear('b', '', 'Ya se anotaron:'), ...nombres.map(n => {
+      const chip = crear('span', 'anotado');
+      const cara = crear('img');
+      cara.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(n) + '/48';
+      cara.alt = '';
+      cara.onerror = () => cara.remove(); // si el servicio no anda queda el nombre solo
+      chip.append(cara, n);
+      return chip;
+    }));
+  }
+
   function cargar() {
     api('/sorteo').then(d => {
       const nueva = JSON.stringify(d);
@@ -232,6 +252,7 @@
       $('sorteo-activo').classList.toggle('solo', !s.opciones);
       $('sorteo-costo').replaceChildren(crear('b', '', 'Requisitos:'), ...Object.entries(s.costo).map(([id, n]) => requisito(id, n)));
       $('sorteo-cartas').replaceChildren(...(s.opciones ? s.opciones.map(id => carta(id)) : [cartaItem(s.item, s.cantidad)]));
+      mostrarNombres(s.nombres || []);
       reloj();
     }).catch(() => {
       firma = '';
