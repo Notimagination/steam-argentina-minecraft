@@ -9,6 +9,11 @@ const mate = {
   cos: a => Math.cos(a * GRADO),
   clamp: (v, min, max) => Math.min(max, Math.max(min, v)),
   abs: Math.abs,
+  floor: Math.floor,
+  round: Math.round,
+  sqrt: Math.sqrt,
+  mod: (a, b) => a % b,
+  lerp: (a, b, u) => a + (b - a) * u,
   pow: Math.pow,
   min: Math.min,
   max: Math.max
@@ -18,11 +23,14 @@ function compilar(valor) {
   if (typeof valor === 'number') return () => valor;
   const js = String(valor).toLowerCase()
     .replace(/math\./g, 'm.')
-    .replace(/\b(q|query)\.anim_time\b/g, 't');
+    .replace(/\b(q|query)\.anim_time\b/g, 't')
+    .replace(/;\s*$/, '');
   // solo numeros, operadores y las funciones de arriba. lo q no conozca vale 0
-  if (!/^(?:m\.(?:sin|cos|clamp|abs|pow|min|max)|t|[\d.+\-*/(), ])+$/.test(js)) return () => 0;
-  const f = new Function('m', 't', 'return ' + js);
-  return t => f(mate, t);
+  if (!/^(?:m\.(?:sin|cos|clamp|abs|pow|min|max|floor|round|sqrt|mod|lerp)|t|[\d.+\-*/(), ])+$/.test(js)) return () => 0;
+  try {
+    const f = new Function('m', 't', 'return ' + js);
+    return t => f(mate, t) || 0;
+  } catch { return () => 0; }
 }
 
 const vector = v => (Array.isArray(v) ? v : [v, v, v]).map(compilar);
@@ -71,24 +79,33 @@ function preparar(animacion) {
 }
 
 // ---------- el modelo ----------
-function cubo(c, anchoTex, altoTex, material) {
+function cubo(c, hueso, anchoTex, altoTex, material) {
   const [w, h, d] = c.size;
-  const inflar = c.inflate || 0;
+  const inflar = c.inflate ?? hueso.inflate ?? 0;
   const geo = new THREE.BoxGeometry(w + inflar * 2, h + inflar * 2, d + inflar * 2);
-  const [u, v] = c.uv;
   const W = Math.floor(w), H = Math.floor(h), D = Math.floor(d);
-  // en el orden de las caras de three: +x, -x, arriba, abajo, atras, frente
-  const caras = [
-    [u, v + D, u + D, v + D + H],
-    [u + D + W, v + D, u + D * 2 + W, v + D + H],
-    [u + D + W, v + D, u + D, v],
-    [u + D + W * 2, v, u + D + W, v + D],
-    [u + D * 2 + W, v + D, u + D * 2 + W * 2, v + D + H],
-    [u + D, v + D, u + D + W, v + D + H]
-  ];
-  if (c.mirror) {
-    [caras[0], caras[1]] = [caras[1], caras[0]];
-    caras.forEach(f => { [f[0], f[2]] = [f[2], f[0]]; });
+  let caras; // en el orden de three: +x, -x, arriba, abajo, atras, frente
+  if (Array.isArray(c.uv) || !c.uv) {
+    const [u, v] = c.uv || [0, 0];
+    caras = [
+      [u, v + D, u + D, v + D + H],
+      [u + D + W, v + D, u + D * 2 + W, v + D + H],
+      [u + D + W, v + D, u + D, v],
+      [u + D + W * 2, v, u + D + W, v + D],
+      [u + D * 2 + W, v + D, u + D * 2 + W * 2, v + D + H],
+      [u + D, v + D, u + D + W, v + D + H]
+    ];
+    if (c.mirror ?? hueso.mirror) {
+      [caras[0], caras[1]] = [caras[1], caras[0]];
+      caras.forEach(f => { [f[0], f[2]] = [f[2], f[0]]; });
+    }
+  } else {
+    caras = ['east', 'west', 'up', 'down', 'south', 'north'].map((lado, i) => {
+      const f = c.uv[lado];
+      if (!f) return [0, 0, 0, 0];
+      const [u, v] = f.uv, [du, dv] = f.uv_size || [0, 0];
+      return i === 2 || i === 3 ? [u + du, v + dv, u, v] : [u, v, u + du, v + dv];
+    });
   }
   const uv = geo.attributes.uv;
   caras.forEach(([u1, v1, u2, v2], i) => {
@@ -119,7 +136,7 @@ function armar(modelo, material) {
     (padre ? padre.grupo : raiz).add(h.grupo);
 
     for (const c of b.cubes || []) {
-      const malla = cubo(c, tw, th, material);
+      const malla = cubo(c, b, tw, th, material);
       const centro = new THREE.Vector3(-(c.origin[0] + c.size[0] / 2), c.origin[1] + c.size[1] / 2, c.origin[2] + c.size[2] / 2);
       if (c.rotation) {
         const eje = new THREE.Group();
@@ -139,52 +156,34 @@ function armar(modelo, material) {
 }
 
 // ---------- la escena ----------
-export async function crearVisor(caja, carpeta) {
-  const leer = f => fetch(carpeta + f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
-  const cargar = f => new THREE.TextureLoader().loadAsync(carpeta + f).then(t => {
+const QUIETAS = ['ground_idle', 'air_idle', 'water_idle', 'surfacewater_idle', 'render'];
+
+function textura(url) {
+  return new THREE.TextureLoader().loadAsync(url).then(t => {
     t.magFilter = t.minFilter = THREE.NearestFilter;
     t.generateMipmaps = false;
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
   });
-  const [modelo, datos, normal, shiny] = await Promise.all([leer('modelo.json'), leer('animaciones.json'), cargar('textura.png'), cargar('shiny.png')]);
+}
 
+function nuevaEscena(render, datos, mapa) {
   const animaciones = {};
-  for (const [nombre, a] of Object.entries(datos.animations)) animaciones[nombre.split('.').pop()] = preparar(a);
-
-  const render = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  render.setPixelRatio(Math.min(devicePixelRatio, 2));
-  caja.append(render.domElement);
+  for (const [nombre, a] of Object.entries(datos.animaciones || {})) animaciones[nombre] = preparar(a);
+  const quieta = QUIETAS.find(p => animaciones[p]);
 
   const escena = new THREE.Scene();
-  const camara = new THREE.PerspectiveCamera(28, 1, 1, 500);
+  const camara = new THREE.PerspectiveCamera(28, 1, 0.5, 5000);
   escena.add(new THREE.AmbientLight(0xffffff, 2.1));
   const sol = new THREE.DirectionalLight(0xffffff, 1.3);
   sol.position.set(-20, 40, -30);
   escena.add(sol);
 
-  const material = new THREE.MeshLambertMaterial({ map: normal, alphaTest: 0.5 });
-  const { raiz, huesos } = armar(modelo, material);
+  const material = new THREE.MeshLambertMaterial({ map: mapa, alphaTest: 0.5 });
+  const { raiz, huesos } = armar(datos.modelo, material);
   const plato = new THREE.Group(); // lo q gira con el mouse
   plato.add(raiz);
   escena.add(plato);
-
-  function medir() {
-    const lado = caja.clientWidth;
-    render.setSize(lado, lado, false);
-  }
-  new ResizeObserver(medir).observe(caja);
-  medir();
-
-  // girar arrastrando
-  let angulo = 0.6, desde = null;
-  caja.addEventListener('pointerdown', e => { desde = e.clientX; caja.setPointerCapture(e.pointerId); });
-  caja.addEventListener('pointermove', e => { if (desde !== null) { angulo += (e.clientX - desde) * 0.012; desde = e.clientX; } });
-  caja.addEventListener('pointerup', () => { desde = null; });
-  caja.addEventListener('pointercancel', () => { desde = null; });
-
-  let pose = 'ground_idle', inicio = performance.now() / 1000;
-  const UNA_VEZ = ['cry', 'recoil', 'blink']; // gestos q van encima de la pose quieta
 
   function aplicar(anim, t) {
     for (const [nombre, c] of Object.entries(anim.huesos)) {
@@ -206,29 +205,73 @@ export async function crearVisor(caja, carpeta) {
     }
   }
 
-  // encuadre segun el tamaño del bicho en su pose quieta
-  aplicar(animaciones.ground_idle, 0);
-  const medida = new THREE.Box3().setFromObject(raiz);
-  const centro = medida.getCenter(new THREE.Vector3());
-  const radio = medida.getSize(new THREE.Vector3()).length() / 2;
-  raiz.position.set(-centro.x, 0, -centro.z);
-  const lejos = radio * 1.15 / Math.sin(14 * GRADO);
-  camara.position.set(0, centro.y + lejos * 0.22, -lejos);
-  camara.lookAt(0, centro.y, 0);
-
-  function cuadro() {
-    requestAnimationFrame(cuadro);
-    const t = performance.now() / 1000 - inicio;
-
+  function acomodar() {
     for (const h of Object.values(huesos)) {
       h.grupo.position.copy(h.base);
       h.grupo.rotation.set(-h.giro[0] * GRADO, -h.giro[1] * GRADO, h.giro[2] * GRADO, 'ZYX');
       h.grupo.scale.set(1, 1, 1);
     }
+  }
+
+  // encuadre segun el tamaño del bicho en su pose quieta
+  if (quieta) aplicar(animaciones[quieta], 0);
+  const medida = new THREE.Box3().setFromObject(raiz);
+  const centro = medida.getCenter(new THREE.Vector3());
+  const radio = medida.getSize(new THREE.Vector3()).length() / 2 || 10;
+  raiz.position.set(-centro.x, 0, -centro.z);
+  function encuadrar(margen) {
+    const lejos = radio * margen / Math.sin(14 * GRADO);
+    camara.position.set(0, centro.y + lejos * 0.22, -lejos);
+    camara.lookAt(0, centro.y, 0);
+  }
+
+  return { escena, camara, plato, material, animaciones, quieta, aplicar, acomodar, encuadrar };
+}
+
+function soltar(e) {
+  e.escena.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  e.material.map.dispose();
+  e.material.dispose();
+}
+
+export async function crearVisor(caja, datos, carpeta) {
+  const normal = await textura(carpeta + datos.slug + '.png');
+  const shiny = datos.shiny ? await textura(carpeta + datos.slug + '_shiny.png') : normal;
+
+  const render = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  render.setPixelRatio(Math.min(devicePixelRatio, 2));
+  caja.append(render.domElement);
+  const e = nuevaEscena(render, datos, normal);
+  e.encuadrar(1.15);
+  const { animaciones, quieta, aplicar } = e;
+
+  function medir() {
+    const lado = caja.clientWidth;
+    render.setSize(lado, lado, false);
+  }
+  const vigia = new ResizeObserver(medir);
+  vigia.observe(caja);
+  medir();
+
+  // girar arrastrando
+  let angulo = 0.6, desde = null;
+  caja.onpointerdown = ev => { desde = ev.clientX; caja.setPointerCapture(ev.pointerId); };
+  caja.onpointermove = ev => { if (desde !== null) { angulo += (ev.clientX - desde) * 0.012; desde = ev.clientX; } };
+  caja.onpointerup = caja.onpointercancel = () => { desde = null; };
+
+  let pose = quieta, inicio = performance.now() / 1000, vivo = 0;
+  const UNA_VEZ = ['cry', 'recoil', 'blink']; // gestos q van encima de la pose quieta
+
+  function cuadro() {
+    vivo = requestAnimationFrame(cuadro);
+    const t = performance.now() / 1000 - inicio;
+    e.acomodar();
 
     const a = animaciones[pose];
-    if (UNA_VEZ.includes(pose)) {
-      aplicar(animaciones.ground_idle, t);
+    if (!a) {
+      // sin animaciones se muestra tal cual
+    } else if (UNA_VEZ.includes(pose)) {
+      if (quieta) aplicar(animaciones[quieta], t);
       const ciclo = t % (a.dura + 1); // se repite con un segundo de pausa
       if (ciclo <= a.dura) aplicar(a, ciclo);
     } else if (pose === 'faint') {
@@ -237,17 +280,42 @@ export async function crearVisor(caja, carpeta) {
       aplicar(a, a.dura ? t % a.dura : t);
       // pestañea solo cada tanto
       const b = animaciones.blink;
-      if (b && (pose === 'ground_idle' || pose === 'battle_idle') && t % 4 < b.dura) aplicar(b, t % 4);
+      if (b && (pose === quieta || pose === 'battle_idle') && t % 4 < b.dura) aplicar(b, t % 4);
     }
 
-    plato.rotation.y = angulo;
-    render.render(escena, camara);
+    e.plato.rotation.y = angulo;
+    render.render(e.escena, e.camara);
   }
   cuadro();
 
   return {
     poses: Object.keys(animaciones),
+    inicial: quieta,
     poner(nueva) { pose = nueva; inicio = performance.now() / 1000; },
-    shiny(si) { material.map = si ? shiny : normal; material.needsUpdate = true; }
+    shiny(si) { e.material.map = si ? shiny : normal; e.material.needsUpdate = true; },
+    cerrar() {
+      cancelAnimationFrame(vivo);
+      vigia.disconnect();
+      soltar(e);
+      render.dispose();
+      render.forceContextLoss();
+      render.domElement.remove();
+    }
   };
+}
+
+// foto quieta pa la grilla. se usa al armar la pokedex, con un solo render pa todas
+let fotografo;
+export async function miniatura(datos, carpeta) {
+  if (!fotografo) {
+    fotografo = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    fotografo.setSize(192, 192, false);
+  }
+  const e = nuevaEscena(fotografo, datos, await textura(carpeta + datos.slug + '.png'));
+  e.encuadrar(0.92);
+  e.plato.rotation.y = 0.6;
+  fotografo.render(e.escena, e.camara);
+  const foto = fotografo.domElement.toDataURL('image/webp', 0.9);
+  soltar(e);
+  return foto;
 }

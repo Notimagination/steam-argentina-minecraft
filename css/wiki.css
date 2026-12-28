@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 .panel h2 { margin: 0 0 16px; font-size: 21px; border-left: 4px solid #7ac74f; padding-left: 12px; }
 
 .ficha { display: grid; grid-template-columns: 360px 1fr; gap: 28px; position: relative; overflow: hidden;
-  background: radial-gradient(circle at 18% 45%, rgba(122, 199, 79, .22), transparent 55%), radial-gradient(circle at 85% 0, rgba(154, 67, 168, .2), transparent 55%), var(--vidrio); }
+  background: radial-gradient(circle at 18% 45%, color-mix(in srgb, var(--a, #7ac74f) 30%, transparent), transparent 55%), radial-gradient(circle at 85% 0, color-mix(in srgb, var(--b, #9a43a8) 26%, transparent), transparent 55%), var(--vidrio); }
 #marca { position: absolute; right: 8px; bottom: -22px; font: 800 130px/1 "JetBrains Mono", monospace; color: rgba(255, 255, 255, .045); pointer-events: none; }
 #visor3d { position: relative; width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
 #visor3d:active { cursor: grabbing; }
@@ -41,8 +41,8 @@ html { scroll-behavior: smooth; }
 #medidas { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .pestanas { display: flex; gap: 4px; overflow-x: auto; padding: 8px; border-radius: 18px; }
-.pestanas a { padding: 8px 14px; border-radius: 40px; color: var(--texto); text-decoration: none; font-size: 14px; font-weight: 700; white-space: nowrap; }
-.pestanas a:hover { background: rgba(255, 255, 255, .1); }
+.pestanas button { padding: 8px 14px; border: 0; border-radius: 40px; background: none; color: var(--texto); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.pestanas button:hover { background: rgba(255, 255, 255, .1); }
 
 .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .dato { padding: 10px 16px; border-radius: 14px; border: 1px solid var(--borde); background: rgba(255, 255, 255, .04); }
@@ -50,7 +50,8 @@ html { scroll-behavior: smooth; }
 .dato b { font-size: 16px; }
 
 #cadena { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
-.eslabon { padding: 18px 28px; border-radius: 18px; border: 1px solid var(--borde); background: rgba(255, 255, 255, .05); font-weight: 800; }
+.paso { display: flex; align-items: center; gap: 14px; }
+.eslabon { display: flex; flex-direction: column; align-items: center; color: var(--texto); text-decoration: none; min-width: 120px; padding: 12px 18px; border-radius: 18px; border: 1px solid var(--borde); background: rgba(255, 255, 255, .05); font-weight: 800; }
 .eslabon.actual { border-color: #7ac74f; background: rgba(122, 199, 79, .14); }
 .flecha { color: var(--gris); font-size: 13px; }
 
@@ -72,3 +73,29 @@ details .nubes { padding-top: 8px; }
   .ficha { grid-template-columns: 1fr; }
   #visor3d { max-width: 340px; margin: 0 auto; }
 }
+
+/* la grilla de la pokedex */
+.titulo-dex { margin: 0 0 16px; text-align: center; font-size: clamp(34px, 7vw, 54px); }
+.filtros input {
+  width: 100%; box-sizing: border-box; padding: 14px 20px; margin-bottom: 14px; border-radius: 40px;
+  border: 1px solid var(--borde); background: rgba(255, 255, 255, .06); color: var(--texto); font: inherit; font-size: 16px;
+}
+.filtros .chips { margin-bottom: 10px; }
+.filtros button.chip { border: 1px solid transparent; color: var(--texto); font: inherit; font-size: 13px; cursor: pointer; }
+.filtros button.chip[aria-pressed="true"] { background: var(--tipo, #2f6fe4); border-color: rgba(255, 255, 255, .5); font-weight: 700; }
+.filtros .nota { margin: 6px 0 0; }
+#grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.mon {
+  display: flex; flex-direction: column; align-items: center; padding: 8px 6px 10px; border-radius: 16px;
+  border: 1px solid var(--borde); color: var(--texto); text-decoration: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--tipo) 20%, transparent), transparent 70%), rgba(12, 18, 30, .72);
+  transition: transform .2s, border-color .2s;
+  content-visibility: auto; contain-intrinsic-size: auto 168px;
+}
+.mon[hidden] { display: none; }
+.mon:hover, .mon:focus-visible { transform: translateY(-4px); border-color: var(--tipo); }
+.mon img, .sin-foto { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.sin-foto { display: grid; place-items: center; font-style: normal; font-size: 34px; color: var(--gris); }
+.mon b { font-size: 13px; text-align: center; overflow-wrap: anywhere; }
+.mon span { font: 11px "JetBrains Mono", monospace; color: var(--gris); }
+.eslabon img { width: 90px; height: 90px; }
