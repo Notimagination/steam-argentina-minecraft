@@ -12,16 +12,22 @@
   const sinTilde = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const nombreItem = id => id.split(':').pop().replace(/_/g, ' ');
 
+  // burbuja de un requisito: imagen y cantidad, el nombre sale en el tooltip
   function requisito(id, n) {
     const chip = crear('span', 'tag');
-    if (id.startsWith('cobblemon:') || id.startsWith('minecraft:')) {
-      const icono = crear('img');
-      icono.src = 'assets/items/' + id.split(':')[1] + '.png';
-      icono.alt = '';
-      icono.onerror = () => icono.remove();
-      chip.append(icono);
-    }
-    chip.append(n + ' × ' + nombreItem(id));
+    const { corto, nombre } = datosItem(id);
+    const icono = crear('img');
+    icono.src = 'assets/items/' + corto + '.png';
+    icono.alt = nombre;
+    chip.dataset.nombre = nombre;
+    chip.tabIndex = 0; // en el celu se ve tocando
+    chip.append(icono, crear('span', '', '× ' + n));
+    // si no hay imagen se escribe el nombre, sin tooltip
+    icono.onerror = () => {
+      delete chip.dataset.nombre;
+      chip.removeAttribute('tabindex');
+      icono.replaceWith(nombre);
+    };
     return chip;
   }
 
@@ -206,7 +212,7 @@
     return li;
   }
 
-  // los q ya estan anotados, cada uno con la cabecita de su skin
+  // los q ya estan anotados: la cabecita de cada uno y el nombre en el tooltip
   function mostrarNombres(nombres) {
     let caja = $('sorteo-nombres');
     if (!caja) {
@@ -219,9 +225,16 @@
       const chip = crear('span', 'anotado');
       const cara = crear('img');
       cara.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(n) + '/48';
-      cara.alt = '';
-      cara.onerror = () => cara.remove(); // si el servicio no anda queda el nombre solo
-      chip.append(cara, n);
+      cara.alt = n;
+      chip.dataset.nombre = n;
+      chip.tabIndex = 0; // en el celu se ve tocando
+      // si el servicio no anda se escribe el nombre, sin tooltip
+      cara.onerror = () => {
+        delete chip.dataset.nombre;
+        chip.removeAttribute('tabindex');
+        cara.replaceWith(n);
+      };
+      chip.append(cara);
       return chip;
     }));
   }
