@@ -185,7 +185,11 @@ function mostrar() {
   pedido++;
   $('vista-lista').hidden = !!id;
   $('vista-ficha').hidden = !id;
-  $('volver').textContent = id ? '← Volver a la Pokédex' : '← Volver al inicio';
+  $('volver').querySelector('.txt').textContent = id ? 'Volver a la Pokédex' : 'Volver al inicio';
+  // casita pa el inicio, flecha pa volver a la grilla
+  $('volver').querySelector('.ico svg').innerHTML = id
+    ? '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>'
+    : '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>';
   $('volver').href = id ? 'pokedex.html' : 'index.html';
   if (id) {
     window.scrollTo(0, 0);
