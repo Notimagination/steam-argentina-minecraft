@@ -101,7 +101,15 @@
     return panel;
   }
 
-  function carta(id, alElegir) {
+  // cartelito de "ya lo tenes". estado: 'no', 'si' (sin shiny) o 'shiny'
+  function cartelTengo(estado) {
+    const e = crear('span', 'tengo ' + (estado === 'no' ? 't0' : 't1'));
+    if (estado === 'si') e.append('Ya lo tenés (no ', crear('span', 'sello-shiny', 'Shiny'), ')');
+    else e.textContent = estado === 'no' ? 'No lo tenés' : 'Ya lo tenés';
+    return e;
+  }
+
+  function carta(id, alElegir, estado) {
     const p = POKEMONES.find(x => x.id === id) || { id, nombre: id, tipos: [], texto: '' };
     const c = crear('article', 'carta');
     const img = crear('img', 'carta-img');
@@ -118,6 +126,10 @@
       tipos.append(chip);
     });
     c.append(img, crear('h3', '', p.nombre), tipos, crear('p', '', p.texto));
+    if (estado) {
+      c.classList.add('con-tengo');
+      c.append(cartelTengo(estado));
+    }
     if (alElegir) {
       const b = crear('button', 'btn elegir');
       b.type = 'button';
@@ -245,7 +257,7 @@
       api('/elegir', { codigo, pokemon: p.id })
         .then(r => mostrarPremio(r, codigo))
         .catch(e => { aviso.textContent = e.message; });
-    })));
+    }, d.tiene && d.tiene[id])));
   }
 
   $('codigo-form').addEventListener('submit', e => {
