@@ -579,6 +579,28 @@ dialog::backdrop { background: rgba(2, 5, 12, .5); -webkit-backdrop-filter: blur
 }
 #sorteo-costo .tag { display: flex; align-items: center; gap: 8px; min-height: 40px; border-radius: 40px; padding: 4px 16px 4px 12px; color: var(--texto); }
 #sorteo-costo img { width: 28px; height: 28px; image-rendering: pixelated; }
+#sorteo-costo .tag[data-nombre], .anotado[data-nombre] { position: relative; cursor: help; }
+#sorteo-costo .tag[data-nombre]::after, .anotado[data-nombre]::after {
+  content: attr(data-nombre);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(9, 12, 24, .96);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+  white-space: nowrap;
+  font-size: 13px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .2s, visibility .2s;
+}
+#sorteo-costo .tag[data-nombre]:focus-visible::after, .anotado[data-nombre]:focus-visible::after { opacity: 1; visibility: visible; }
+@media (hover: hover) { #sorteo-costo .tag[data-nombre]:hover::after, .anotado[data-nombre]:hover::after { opacity: 1; visibility: visible; } }
+@media (hover: none) { #sorteo-costo .tag[data-nombre]:focus::after, .anotado[data-nombre]:focus::after { opacity: 1; visibility: visible; } }
 #sorteo-cartas:not(:empty) { grid-template-columns: repeat(3, minmax(0, 260px)); }
 /* cuando se sortea un objeto va una sola carta al medio, y los requisitos a su ancho */
 #sorteo-activo.solo #sorteo-costo { justify-content: center; }
@@ -588,7 +610,7 @@ dialog::backdrop { background: rgba(2, 5, 12, .5); -webkit-backdrop-filter: blur
 #sorteo-nombres { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 18px; }
 #sorteo-nombres[hidden] { display: none; }
 #sorteo-nombres b { width: 100%; text-align: center; font-size: 14px; }
-.anotado { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 14px 4px 6px; border-radius: 40px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); color: var(--texto); font-size: 13px; overflow-wrap: anywhere; }
+.anotado { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 8px; border-radius: 40px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); color: var(--texto); font-size: 13px; overflow-wrap: anywhere; }
 .anotado img { width: 26px; height: 26px; border-radius: 6px; image-rendering: pixelated; }
 .carta-item { position: relative; }
 .carta-item .carta-img { height: 120px; margin: 18px 0; image-rendering: pixelated; }
