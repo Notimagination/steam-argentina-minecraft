@@ -95,3 +95,39 @@
   .pk ul { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .pk-dentro { transition: none; } }
+
+/* los botones de combates / ranking y todo lo del ranking */
+.vistas { display: flex; justify-content: center; gap: 4px; width: max-content; margin: 0 auto 14px; padding: 4px; border-radius: 40px; background: rgba(14, 18, 32, .92); border: 1px solid rgba(255, 255, 255, .12); }
+.vistas button { padding: 8px 24px; border: 0; border-radius: 40px; background: none; color: #c9d1e6; font-size: 14px; font-weight: 700; }
+.vistas button[aria-pressed="true"] { background: #2f6fe4; color: #fff; }
+.entrenadores [hidden] { display: none !important; }
+.ranking { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px; align-items: start; }
+#rk-aviso { grid-column: 1 / -1; margin: 0; padding: 30px 14px; font-size: 14px; }
+.puestos { list-style: none; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.puestos button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px; border: 1px solid transparent; border-radius: 14px; background: none; color: #fff; text-align: left; }
+.puestos button:hover { background: rgba(255, 255, 255, .07); }
+.puestos button[aria-pressed="true"] { background: rgba(47, 111, 228, .28); border-color: #5b8ff0; }
+.puesto-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px; background: rgba(255, 255, 255, .1); }
+.p1 { background: #e7b93a; color: #2a1d00; }
+.p2 { background: #c3cad6; color: #1a2030; }
+.p3 { background: #c5824a; color: #2a1400; }
+.puestos img { flex: none; width: 40px; height: 40px; border-radius: 9px; image-rendering: pixelated; }
+.puestos b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+.puestos small { display: block; font-size: 12px; opacity: .65; }
+.reg { padding: 8px 2px 14px; border-bottom: 1px solid rgba(255, 255, 255, .09); }
+.reg:last-child { border: 0; }
+.reg-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+.reg-cab h3 { margin: 0; font-size: 18px; }
+.reg-cab small { opacity: .65; }
+.campeon { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 20px; background: rgba(255, 255, 255, .07); font-size: 12px; font-weight: 700; }
+.campeon img { width: 24px; height: 24px; image-rendering: pixelated; }
+.campeon.falta { opacity: .55; }
+.campeon.si { background: rgba(231, 185, 58, .22); color: #ffd879; }
+.meds { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.med img { width: 48px; height: 48px; max-width: 100%; image-rendering: pixelated; }
+.med span { display: block; font-size: 11px; }
+/* las q faltan qedan en gris */
+.falta img { filter: grayscale(1) brightness(.55); opacity: .5; }
+.med.falta span { opacity: .45; }
+@media (max-width: 860px) { .ranking { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .meds { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
