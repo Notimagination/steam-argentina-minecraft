@@ -108,8 +108,6 @@ function prepararGim() {
   v.addEventListener('pointerup', () => { desde = null; });
   v.addEventListener('pointercancel', () => { desde = null; });
   v.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') girarGim(1); else if (e.key === 'ArrowRight') girarGim(-1); else return; e.preventDefault(); });
-  $('izq').addEventListener('click', () => girarGim(1));
-  $('der').addEventListener('click', () => girarGim(-1));
 }
 
 // ---------- la info ----------
@@ -209,7 +207,6 @@ function elegir(t, mover) {
   $('gim').style.backgroundImage = 'url(' + CARPETA + 'gimnasios/' + t.g + '.webp)';
   const donde = t.rol === 'gym' ? 'El gimnasio de ' + t.n : 'La Liga de ' + region.n;
   $('gim').setAttribute('aria-label', donde);
-  $('gim-nombre').textContent = donde + ' · arrastrá para girar';
   $('cuantos').textContent = 'Su equipo (' + t.e.length + ')';
   $('equipo').replaceChildren(...t.e.map(carta));
   botonTodo();
