@@ -7,7 +7,11 @@
   <link rel="icon" href="assets/STEAM.webp">
 
   <link rel="stylesheet" href="css/estilos.css?v=3">
-  <link rel="stylesheet" href="css/menu.css?v=3">
+  <link rel="stylesheet" href="css/menu.css?v=4">
+  <!-- chrome ya va cargando la pajina apenas pasas el mouse, asi entra al toqe -->
+  <script type="speculationrules">
+  { "prerender": [{ "where": { "selector_matches": ".barra a[href$='.html']:not(.on)" }, "eagerness": "moderate" }] }
+  </script>
 </head>
 <body>
   <canvas id="fondo"></canvas>

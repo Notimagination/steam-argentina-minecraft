@@ -7,8 +7,12 @@
   <link rel="icon" href="assets/STEAM.webp">
 
   <link rel="stylesheet" href="css/estilos.css?v=3">
-  <link rel="stylesheet" href="css/menu.css?v=3">
+  <link rel="stylesheet" href="css/menu.css?v=4">
   <link rel="stylesheet" href="css/entrenadores.css?v=4">
+  <!-- chrome ya va cargando la pajina apenas pasas el mouse, asi entra al toqe -->
+  <script type="speculationrules">
+  { "prerender": [{ "where": { "selector_matches": ".barra a[href$='.html']:not(.on)" }, "eagerness": "moderate" }] }
+  </script>
 </head>
 <body>
   <canvas id="fondo"></canvas>
@@ -34,7 +38,6 @@
         <div class="tope">
           <div class="caja muneco">
             <canvas id="muneco" tabindex="0" role="img" aria-label="Entrenador en 3D"></canvas>
-            <p class="ayuda">Arrastrá para girarlo</p>
           </div>
           <div class="caja datos" id="datos" aria-live="polite"><p class="ayuda">Cargando…</p></div>
           <div class="caja gim">
