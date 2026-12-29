@@ -1,0 +1,101 @@
+/* la pajina de los entrenadores */
+.entrenadores { max-width: 1200px; margin: 0 auto; padding: 24px 16px 50px; }
+.entrenadores h1 { text-align: center; text-transform: uppercase; font-size: 46px; font-weight: 900; letter-spacing: -.03em; margin: 0 0 14px; line-height: 1.1; }
+.entrenadores button { font-family: inherit; cursor: pointer; }
+.caja { background: rgba(14, 18, 32, .92); border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px; padding: 14px; }
+.ayuda { margin: 6px 0 0; font-size: 12px; text-align: center; opacity: .6; }
+
+/* los botones de las rejiones */
+.regiones { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.regiones button { padding: 9px 20px; border: 0; border-radius: 40px; background: rgba(255, 255, 255, .09); color: #c9d1e6; font-size: 14px; font-weight: 700; }
+.regiones button:hover { background: rgba(255, 255, 255, .17); color: #fff; }
+.regiones button[aria-pressed="true"] { background: #2f6fe4; color: #fff; }
+
+.dos { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 14px; align-items: start; }
+.detalle { min-width: 0; }
+
+/* la lista del costado */
+.lista { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.lista h2 { margin: 12px 8px 4px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; opacity: .55; }
+.lista h2:first-child { margin-top: 2px; }
+.lista button { flex: none; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border: 1px solid transparent; border-radius: 12px; background: none; color: #fff; text-align: left; white-space: nowrap; }
+.lista button:hover { background: rgba(255, 255, 255, .07); }
+.lista button[aria-pressed="true"] { background: rgba(47, 111, 228, .28); border-color: #5b8ff0; }
+.lista canvas { width: 34px; height: 34px; flex: none; border-radius: 8px; image-rendering: pixelated; }
+.lista b { display: block; font-size: 14px; }
+.lista small { display: block; font-size: 11px; opacity: .65; }
+
+.tope { display: grid; grid-template-columns: 200px minmax(0, 1fr) 320px; gap: 14px; }
+.muneco { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#muneco { width: 170px; height: 260px; max-width: 100%; touch-action: pan-y; cursor: grab; }
+#muneco:active, .vista:active { cursor: grabbing; }
+
+.datos h2 { margin: 6px 0 2px; font-size: 32px; font-weight: 900; line-height: 1.15; }
+.datos .puesto { margin: 0 0 8px; font-size: 14px; }
+.datos dl { margin: 0; }
+.datos dl div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); font-size: 13px; }
+.datos dt { flex: none; opacity: .75; }
+.datos dd { margin: 0; font-weight: 700; text-align: right; }
+.datos .nota { margin: 8px 0 0; font-size: 12px; opacity: .65; }
+.comando { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, .45); font: 12px monospace; overflow-wrap: anywhere; }
+.comando span { flex: 1; min-width: 0; }
+.comando button { flex: none; border: 0; background: none; color: #9cc0ff; font-size: 12px; font-weight: 700; }
+
+/* la foto del gimnacio, es una sola imagen con 12 vueltas */
+.gim { display: flex; flex-direction: column; justify-content: center; }
+.vista { width: 100%; aspect-ratio: 4 / 3; background-repeat: no-repeat; background-size: 400% 300%; touch-action: pan-y; cursor: grab; user-select: none; }
+.giros { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.giros .ayuda { margin: 0; }
+.giros button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; font-size: 20px; line-height: 1; }
+.giros button:hover { background: rgba(255, 255, 255, .2); }
+
+.cabeza-equipo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 18px 2px 10px; }
+.cabeza-equipo h3 { margin: 0; font-size: 16px; }
+#todo { padding: 8px 18px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 40px; background: rgba(14, 18, 32, .92); color: #fff; font-size: 13px; font-weight: 700; }
+#todo:hover { border-color: #5b8ff0; }
+
+.equipo { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.pk { position: relative; overflow: hidden; text-align: center; }
+.pk-dentro { transition: filter .35s; }
+.pk img, .pk .sinfoto { display: block; width: 96px; height: 96px; margin: 0 auto; object-fit: contain; }
+.pk .sinfoto { display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; opacity: .35; }
+.pk h4 { margin: 4px 0 0; font-size: 16px; }
+.pk .nivel { margin: 0; color: #9cc0ff; font-size: 13px; font-weight: 700; }
+.pk .tipos { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.pk .tipos span { padding: 2px 9px; border-radius: 20px; background: rgba(255, 255, 255, .12); font-size: 11px; }
+.pk .tipos .extra { background: rgba(255, 196, 61, .22); color: #ffd879; }
+.pk p.que { margin: 2px 0; font-size: 12px; opacity: .85; }
+.pk ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 10px 0 0; padding: 0; list-style: none; }
+.pk li { display: flex; align-items: center; justify-content: center; min-height: 32px; padding: 4px; border-radius: 8px; background: rgba(255, 255, 255, .08); font-size: 11px; line-height: 1.2; }
+/* el spoiler: todo borroso hasta q lo tocas */
+.pk.tapado .pk-dentro { filter: blur(14px) saturate(.5); user-select: none; pointer-events: none; }
+.tapa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 0; background: rgba(9, 12, 24, .55); color: #fff; font-size: 13px; font-weight: 700; }
+.tapa b { font-size: 34px; line-height: 1; }
+.tapa:hover { background: rgba(47, 111, 228, .28); }
+.pk:not(.tapado) .tapa { display: none; }
+.pk:not(.tapado) { cursor: pointer; }
+
+.creditos { margin-top: 34px; text-align: center; font-size: 12px; opacity: .6; }
+
+@media (max-width: 1100px) {
+  .tope { grid-template-columns: 190px minmax(0, 1fr); }
+  .gim { grid-column: 1 / -1; }
+  .vista { max-width: 460px; margin: 0 auto; }
+}
+@media (max-width: 860px) {
+  .dos { display: block; }
+  /* en el celu la lista qeda como una fila q se desliza */
+  .lista { position: static; flex-direction: row; align-items: center; max-height: none; overflow-x: auto; margin-bottom: 12px; padding: 8px; }
+  .lista h2, .lista h2:first-child { flex: none; margin: 0 4px; }
+}
+@media (max-width: 560px) {
+  .entrenadores { padding: 18px 10px 40px; }
+  .entrenadores h1 { font-size: 30px; }
+  .regiones { gap: 5px; }
+  .regiones button { padding: 8px 14px; }
+  .tope { grid-template-columns: minmax(0, 1fr); }
+  .equipo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pk { padding: 10px 6px; }
+  .pk ul { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .pk-dentro { transition: none; } }

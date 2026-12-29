@@ -9,10 +9,17 @@
 html { scroll-padding-top: 72px; }
 
 @media (max-width: 520px) {
-  .barra { gap: 2px; padding: 8px 4px; }
-  .barra a { padding: 7px 10px; font-size: 13px; }
-  .barra .barra-gh { margin-left: 4px; padding: 7px 8px; }
+  .barra { gap: 1px; padding: 8px 2px; }
+  .barra a { padding: 7px 7px; font-size: 12px; }
+  .barra .barra-gh { margin-left: 2px; padding: 6px; }
   .barra .barra-gh span { display: none; }
+}
+/* en celus re chiquitos apreto un poco mas, sino no entran todos */
+@media (max-width: 389px) {
+  .barra { gap: 0; }
+  .barra a { padding: 7px 4px; font-size: 11.5px; }
+  .barra .barra-gh { padding: 5px; }
+  .barra svg { width: 16px; height: 16px; }
 }
 
 /* mis derechos, abajo de todo */
